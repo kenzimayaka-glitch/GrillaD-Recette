@@ -1,0 +1,49 @@
+name: GrillaD · Contrôle du dépôt privé
+on:
+  push:
+    branches: [ci/grillad-15-immersif-20261229]
+    paths: ['.github/workflows/grillad-isolation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repository:
+    if: github.repository_id == '1516192650' && github.repository_owner_id == '287622093' && github.event.repository.private && github.ref == 'refs/heads/ci/grillad-15-immersif-20261229' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Vérifier le runner hébergé et les séparations
+        env:
+          KIND: ${{ runner.environment }}
+          READ_ONLY: ${{ github.token }}
+        run: |
+          set -eu
+          test "$KIND" = github-hosted
+          test "$GITHUB_SHA" = "$GITHUB_WORKFLOW_SHA"
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error
+          e=os.environ
+          assert e['GITHUB_REPOSITORY']=='kenzimayaka-glitch/GrillaD-Recette'
+          def get(path,optional=False):
+              try:
+                  req=urllib.request.Request('https://api.github.com/repos/kenzimayaka-glitch/GrillaD-Recette'+path,headers={'Authorization':'Bearer '+e['READ_ONLY']})
+                  with urllib.request.urlopen(req,timeout=10) as r: return json.load(r)
+              except urllib.error.HTTPError as err:
+                  if optional and err.code in (403,404):
+                      print('GD_UNKNOWN',path,err.code);return None
+                  raise
+          meta=get('')
+          assert meta['id']==1516192650 and meta['owner']['id']==287622093 and meta['private'] and not meta['fork']
+          assert not get('/releases') and not get('/tags') and not meta['has_pages']
+          print('GD_PRIVATE',meta['id'],meta['owner']['id'],e['KIND'],'no releases tags pages')
+          w=get('/actions/workflows')
+          assert w['total_count']==1 and w['workflows'][0]['path']=='.github/workflows/grillad-isolation.yml'
+          print('GD_WORKFLOW_ONE')
+          r=get('/actions/runners',True)
+          if r is not None:
+              assert r['total_count']==0
+              print('GD_SELF_HOSTED_NONE')
+          for path in ['/actions/permissions/workflow','/actions/permissions','/environments']:
+              x=get(path,True)
+              if x is not None: print('GD_SCOPE',path,x.get('default_workflow_permissions',x.get('allowed_actions',x.get('total_count'))))
+          PY
