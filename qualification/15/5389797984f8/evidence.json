@@ -1,0 +1,189 @@
+{
+  "kind": "visual-review-only",
+  "source": "5389797984f82a76c006c3077c954c5ced95a66b",
+  "docs": "1b9cb97a6a0734bcea4fae1b7737531102382788",
+  "previous_kit": "cb998061cc848ebe26dcf77fcdeb41aef22adc8f",
+  "review": "2e7d081a7062f466441b72ad8bbc2ac72b6a30ea",
+  "archive": "c3e5f88fa656d7eddde875c12256b1e6baf2385d",
+  "scope": {
+    "android": 165,
+    "workflows": 8,
+    "guards": 8,
+    "source": "5389797984f82a76c006c3077c954c5ced95a66b",
+    "tree": "0a56e418d85eff369232ddef3ef8aca83f75d1f9",
+    "version_only": true
+  },
+  "lab": {
+    "run": 52470160030,
+    "job": 162319620122,
+    "workflow": ".github/workflows/grillad-15-g15d.yml",
+    "controller": "d3e09b7284f7000819e53805a079803c8ca52c4e",
+    "blob": "4dff9090456c1e36d4e63e288a95f813d9a2f93c",
+    "source": "5389797984f82a76c006c3077c954c5ced95a66b",
+    "tree": "0a56e418d85eff369232ddef3ef8aca83f75d1f9",
+    "attempt": 1,
+    "conclusion": "success",
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Préparer le canal éphémère du runner",
+        "success"
+      ],
+      [
+        "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Contrôler les empreintes de chaque entrée privée avant compilation",
+        "success"
+      ],
+      [
+        "Contrôler les nouveaux refus hors signature",
+        "success"
+      ],
+      [
+        "Run actions/setup-java@v4",
+        "success"
+      ],
+      [
+        "Run gradle/actions/setup-gradle@v4",
+        "success"
+      ],
+      [
+        "Assembler uniquement le banc temporaire",
+        "success"
+      ],
+      [
+        "Rendu Android API 26",
+        "success"
+      ],
+      [
+        "Rendu Android API 35",
+        "success"
+      ],
+      [
+        "Chiffrer uniquement les captures de l'émulateur",
+        "success"
+      ],
+      [
+        "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "success"
+      ],
+      [
+        "Post Run gradle/actions/setup-gradle@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-java@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "proof": [
+      "RET_SHA_OK 165",
+      "GD_SOURCE 5389797984f82a76c006c3077c954c5ced95a66b",
+      "GD_INERT 13 rejections, 7 suites and 2 gates pending, no signature",
+      "GD_REVIEW_ONLY",
+      "RET_ANDROID_API 26",
+      "Total frames rendered: 1256",
+      "Janky frames: 1168 (92.99%)",
+      "Time: 110.688",
+      "OK (11 tests)",
+      "OK (1 test)",
+      "GD_TIME 26 cold Status: ok",
+      "GD_TIME 26 cold ThisTime: 1915",
+      "GD_TIME 26 cold TotalTime: 1915",
+      "GD_TIME 26 cold WaitTime: 1923",
+      "GD_TIME 26 resume Status: ok",
+      "GD_TIME 26 resume ThisTime: 131",
+      "GD_TIME 26 resume TotalTime: 131",
+      "GD_TIME 26 resume WaitTime: 138",
+      "GD_TIME 26 warm Status: ok",
+      "GD_TIME 26 warm ThisTime: 495",
+      "GD_TIME 26 warm TotalTime: 495",
+      "GD_TIME 26 warm WaitTime: 506",
+      "GD_ENTRY 26 Total frames rendered: 7",
+      "GD_ENTRY 26 Janky frames: 7 (100.00%)",
+      "GD_ENTRY 26 50th percentile: 150ms",
+      "GD_ENTRY 26 90th percentile: 1650ms",
+      "GD_ENTRY 26 95th percentile: 1650ms",
+      "GD_ENTRY 26 99th percentile: 1650ms",
+      "GD_ENTRY 26 Number Missed Vsync: 6",
+      "GD_NO_MOTION_OK 26",
+      "RET_ANDROID_OK 26",
+      "RET_ANDROID_API 35",
+      "Janky frames: 1789 (86.72%)",
+      "Time: 183.456",
+      "OK (11 tests)",
+      "OK (1 test)",
+      "GD_TIME 35 cold Status: ok",
+      "GD_TIME 35 cold LaunchState: COLD",
+      "GD_TIME 35 cold TotalTime: 2915",
+      "GD_TIME 35 cold WaitTime: 2917",
+      "GD_TIME 35 resume Status: ok",
+      "GD_TIME 35 resume LaunchState: HOT",
+      "GD_TIME 35 resume TotalTime: 316",
+      "GD_TIME 35 resume WaitTime: 318",
+      "GD_TIME 35 warm Status: ok",
+      "GD_TIME 35 warm LaunchState: WARM",
+      "GD_TIME 35 warm TotalTime: 1772",
+      "GD_TIME 35 warm WaitTime: 1773",
+      "GD_ENTRY 35 Total frames rendered: 9",
+      "GD_ENTRY 35 Janky frames: 8 (88.89%)",
+      "GD_ENTRY 35 50th percentile: 250ms",
+      "GD_ENTRY 35 90th percentile: 2100ms",
+      "GD_ENTRY 35 95th percentile: 2100ms",
+      "GD_ENTRY 35 99th percentile: 2100ms",
+      "GD_ENTRY 35 Number Missed Vsync: 3",
+      "GD_ENTRY 35 50th gpu percentile: 4950ms",
+      "GD_ENTRY 35 90th gpu percentile: 4950ms",
+      "GD_ENTRY 35 95th gpu percentile: 4950ms",
+      "GD_NO_MOTION_OK 35",
+      "RET_ANDROID_OK 35"
+    ],
+    "official": false,
+    "files": 109,
+    "archive": {
+      "id": 18124786083,
+      "digest": "sha256:67b3ad81e97e3dcce514ad6ca78b2ef284e28d6d61ef76d3366fa12eb890677b",
+      "size": 32534467
+    },
+    "sha256sums_blob": "b60d2f0c01012a01e7aad23017ab438e96083e2a",
+    "generated_from": "kenzimayaka-glitch/NAXA",
+    "cleanup": {
+      "sha": "141da5aaf0a7c73631ab26f3b2c64614d3e3ed01",
+      "root": "c14aa7f9836537262cb283f2a019f9349bc39241",
+      "base": "67474fddd999b865fd4e2aa607c42a8027157a68"
+    }
+  },
+  "private_preflight": {
+    "run": 52465734141,
+    "job": 162305153097,
+    "steps": 0,
+    "runner": null,
+    "conclusion": "failure"
+  },
+  "status": {
+    "hosted_drive": "403 last probe, no change",
+    "private_source": false,
+    "verified_receipts": 0,
+    "qualified_suites": 0,
+    "signed": false,
+    "apk": null,
+    "physical": false
+  }
+}
