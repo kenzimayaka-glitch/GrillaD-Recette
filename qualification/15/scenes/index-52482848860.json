@@ -1,0 +1,214 @@
+{
+  "bytes": 4122799,
+  "entries": 37,
+  "run": 52482848860,
+  "source": "7608744c876a1eb3cd9ff72110a8f0aeed181770",
+  "sha256": "63e86be2cd3e2c3fa392a0d7576713eb134e3297ebd1d7f81bf991225060eccc",
+  "blob": "b58c41ebd783fed3c8d467214a3f96e81d735721",
+  "workflow_sha": "e8fefc6425433ee1944e42afbbe5aed12801492d",
+  "job": 162361505625,
+  "conclusion": "success",
+  "sealed_artifact": 18129575416,
+  "sealed_api_digest": "sha256:685f0cdb34084f06d8e55569949322e60fbc280faf089a7246e97455c98d0816",
+  "files": [
+    {
+      "file": "26/scene-ardaychip.png",
+      "size": 97189,
+      "sha256": "22cf9f4631a25970c62fde0a1fcca318549f997d1e231c83794a52ee325ccd64"
+    },
+    {
+      "file": "26/scene-ardayhours.png",
+      "size": 22373,
+      "sha256": "09575984e241de131e11e1b792fdd3950449b017efedebbb60b1bbb4e0bfd47b"
+    },
+    {
+      "file": "26/scene-ardaymoves.png",
+      "size": 28452,
+      "sha256": "bf0f6e3524f11423cf5950c677944338ef93935e5293a6a7342a98549603580e"
+    },
+    {
+      "file": "26/scene-ardayorder.png",
+      "size": 70437,
+      "sha256": "00d245336789855377d4d44ce1953f1f516b67e2fafc8b1a5148246bed9b5b41"
+    },
+    {
+      "file": "26/scene-ardayratio.png",
+      "size": 244798,
+      "sha256": "a831273c7634fc76d5d131c932faa621004e3a417b85607109f48193b672ebc9"
+    },
+    {
+      "file": "26/scene-ardayunit.png",
+      "size": 87200,
+      "sha256": "e4da386858dfb54404366d7c914024881a89209c50c1e06d5328740016ee46fa"
+    },
+    {
+      "file": "26/scene-arnightchip.png",
+      "size": 108282,
+      "sha256": "3dfaa3a15ec47da52b3540e827f8631db745f7b1db9a1d3033f1c95b5f78a133"
+    },
+    {
+      "file": "26/scene-arnighthours.png",
+      "size": 29442,
+      "sha256": "66a51f01564000a630ecfd863372cc80d4f07537d88f1527e8b106ffe9fd8f17"
+    },
+    {
+      "file": "26/scene-arnightmoves.png",
+      "size": 46497,
+      "sha256": "90d6b94479f54867ac59bd78c59a0bf4ac535101367ee0490d756b9157812cfd"
+    },
+    {
+      "file": "26/scene-arnightorder.png",
+      "size": 153071,
+      "sha256": "9a877808ac53bfc1b0f0cb6038634b9335795fb168f50e704eb7b750d22aa700"
+    },
+    {
+      "file": "26/scene-arnightratio.png",
+      "size": 272415,
+      "sha256": "6c7b0b8a4139c61057af6887b431ed49a562e31d23e97ca0268abf09f1cfd387"
+    },
+    {
+      "file": "26/scene-arnightunit.png",
+      "size": 116141,
+      "sha256": "e8e7d6facfc23d5f228014607e3c7b5b202df39865dc676ca86f6c646787f3df"
+    },
+    {
+      "file": "26/scene-ennightmoves.png",
+      "size": 50423,
+      "sha256": "524865055052efc77a2c5dabeaa986c2236c5d482f48ccee5825d215c6c144b9"
+    },
+    {
+      "file": "26/scene-ennightratio.png",
+      "size": 272504,
+      "sha256": "7955edd3c6b1b344773c28ee1923ba3201a8d062c87fb11cfe670489c6824669"
+    },
+    {
+      "file": "26/scene-ffnightmoves.png",
+      "size": 50464,
+      "sha256": "9d3dd578e5e57dd5a44982c8dfd586873acf418ad60209d9e18cd123e1a00b8c"
+    },
+    {
+      "file": "26/scene-ffnightratio.png",
+      "size": 272598,
+      "sha256": "8e9db20ec11eba2d331f38c3374f1b29d6a7a46468e66a1fd1d20a5931f992e6"
+    },
+    {
+      "file": "26/scene-frdaymoves.png",
+      "size": 31164,
+      "sha256": "774fdf52bfe5bb1bcb5012edc3df2c7bd6be3c0d5e221106b967713081c57045"
+    },
+    {
+      "file": "26/scene-frdayratio.png",
+      "size": 247359,
+      "sha256": "9988fcef801d9e12a6c63717c0c7c9fc8f324b8dd5e68093442f5dc040b95da8"
+    },
+    {
+      "file": "35/scene-ardaychip.png",
+      "size": 95725,
+      "sha256": "c824c3245473592202ce4e96f5e82d5bb659f2fa9d9a6b470684abf0f5dc4236"
+    },
+    {
+      "file": "35/scene-ardayhours.png",
+      "size": 22791,
+      "sha256": "eb8cd5696763b24d2ee4f95bb8ee4aa528ea9cc3d7395713c85d4ec7fb1067f2"
+    },
+    {
+      "file": "35/scene-ardaymoves.png",
+      "size": 28807,
+      "sha256": "6bbd6e545aa78097dfe3bfc9d0cac4aca1e31c52e8068c1b8919d984111537b5"
+    },
+    {
+      "file": "35/scene-ardayorder.png",
+      "size": 55739,
+      "sha256": "f3fc57775ffe36e6c198c9949f5452e5de8827f5f0ee295f5a700e28fc394146"
+    },
+    {
+      "file": "35/scene-ardayratio.png",
+      "size": 243967,
+      "sha256": "bb6e7d9546480df72581f858cf46603bcc96472549278537e8acdb7ebaf2953d"
+    },
+    {
+      "file": "35/scene-ardayunit.png",
+      "size": 86028,
+      "sha256": "559f17a251d3724fef776dd0fd51c3a821630a14e1be0103c26b8f08768613cf"
+    },
+    {
+      "file": "35/scene-arnightchip.png",
+      "size": 109801,
+      "sha256": "9ca55b8542935a8368c22f13989a17cbdb734b6909d64174dfe355c7d0551394"
+    },
+    {
+      "file": "35/scene-arnighthours.png",
+      "size": 30449,
+      "sha256": "2e12e574af4ab61776dec739d3a4d52b2421d42e4283ecf45f2bbe825cb2fa80"
+    },
+    {
+      "file": "35/scene-arnightmoves.png",
+      "size": 46784,
+      "sha256": "c9b3a11d95654d94facff5d0c3193f58d4dd257b69da4518e07d48aec824d0c8"
+    },
+    {
+      "file": "35/scene-arnightorder.png",
+      "size": 89335,
+      "sha256": "5256c9b6d6c1b52573023cc20aa545afde357e5735470bda30036a17a44ffe3e"
+    },
+    {
+      "file": "35/scene-arnightratio.png",
+      "size": 271589,
+      "sha256": "b93fc33d8599f113f1e460d6dd9aeb54b6efb7ff7e36d7ce891d1504c3152b4d"
+    },
+    {
+      "file": "35/scene-arnightunit.png",
+      "size": 115223,
+      "sha256": "2d406c462e1965298a6f46eda2fa967ebcdd42f825fdea536753f7e31da1e645"
+    },
+    {
+      "file": "35/scene-ennightmoves.png",
+      "size": 51601,
+      "sha256": "68dd90ef77236d88b65188ad3bf0a4cc0cf3fcd26e80a24aa03d93c314b2c3ae"
+    },
+    {
+      "file": "35/scene-ennightratio.png",
+      "size": 275576,
+      "sha256": "81e15b2f4d621f783e53725582e02f3bd9808b17698cc482c9c316ba3aee57ce"
+    },
+    {
+      "file": "35/scene-ffnightmoves.png",
+      "size": 51112,
+      "sha256": "12abee1cc6cadd1c6cee08ca886b1e96320bf200e75ca63776c7cf022260b7a2"
+    },
+    {
+      "file": "35/scene-ffnightratio.png",
+      "size": 275296,
+      "sha256": "48402e145c41d48286a5ed0782318a292c1a17b3aa3cf04cd88ebed299453af4"
+    },
+    {
+      "file": "35/scene-frdaymoves.png",
+      "size": 31881,
+      "sha256": "9f2654878b6e6c8782953b780a746fbc69c10688753fcec1c5670147d610e3b9"
+    },
+    {
+      "file": "35/scene-frdayratio.png",
+      "size": 250745,
+      "sha256": "1299302ccfaca1282367582c565f595b169a21c25c61a0247c28d77e48bb64b4"
+    },
+    {
+      "file": "source.txt",
+      "size": 52,
+      "sha256": "1fcd4f88ffb9e56122b87573ff175b689c5881331b4ac4ebf45a23ca36ce8888"
+    }
+  ],
+  "volumes": [
+    {
+      "path": "qualification/15/scenes/52482848860.zip.001",
+      "size": 2752512,
+      "sha256": "4096b0719a29de6dc5b87c0612b93a890d0ef7e28cf435e2e450aeaf553333de",
+      "sha": "fb47444ae27805502b2d098ff1fe4925688d77f4"
+    },
+    {
+      "path": "qualification/15/scenes/52482848860.zip.002",
+      "size": 1370287,
+      "sha256": "0dff4ef82a292dc1ebdb067e7f11cd209b290be5a81c82fe8c7c7be3e87a26ca",
+      "sha": "35f619d6f5e8209590fb72f70824247bc4e46a36"
+    }
+  ]
+}
