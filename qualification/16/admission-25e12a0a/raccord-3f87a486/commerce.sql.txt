@@ -1,0 +1,684 @@
+begin;
+set local lock_timeout='3s';
+set local statement_timeout='45s';
+select pg_advisory_xact_lock(hashtextextended('grillad:raccord:16',0));
+-- The existing snapshot is the immutable manual-tenders baseline, not a generic replace target.
+do $guard$
+begin
+ if to_regnamespace('grillad_ret') is not null
+    or to_regprocedure('grillad_private.employee_delegation_authority(uuid,uuid)') is not null
+    or to_regprocedure('grillad_private.check_sale_composition()') is not null
+    or (select md5(prosrc) from pg_proc where oid='grillad_private.snapshot(uuid,uuid,date,date)'::regprocedure)
+       is distinct from '231db0826738dd12b800534cc7717346'
+ then raise exception 'GRILLAD_COMMERCE_BASELINE_DRIFT';end if;
+end $guard$;
+create function grillad_private.employee_delegation_authority(p_org uuid,p_site uuid) returns jsonb
+language plpgsql stable security definer set search_path=pg_catalog as $fn$
+declare u uuid:=auth.uid();plan text;sites jsonb;
+begin
+ if u is null or grillad_private.scope(p_org,p_site) is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ plan:=grillad_private.pilotage_status(p_org,p_site)->>'plan';
+ select coalesce(jsonb_agg(x->>'site' order by x->>'site'),'[]'::jsonb) into sites from jsonb_array_elements(grillad_private.workspace()) x
+ where x->>'org'=p_org::text and x->>'role'='owner';
+ if jsonb_array_length(sites)=0 or not sites @> jsonb_build_array(p_site::text) then raise exception 'GRILLAD_SCOPE' using errcode='42501';end if;
+ return jsonb_build_object('role','owner','actor',u,'org',p_org,'active',true,'plan',plan,'sites',sites);
+end $fn$;
+create function public.grillad_employee_delegation_authority(p_org uuid,p_site uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $fn$select grillad_private.employee_delegation_authority(p_org,p_site)$fn$;
+revoke all on function grillad_private.employee_delegation_authority(uuid,uuid),public.grillad_employee_delegation_authority(uuid,uuid) from public,anon,authenticated;
+grant execute on function grillad_private.employee_delegation_authority(uuid,uuid),public.grillad_employee_delegation_authority(uuid,uuid) to authenticated;
+create schema grillad_ret;
+revoke all on schema grillad_ret from public,anon,authenticated,service_role;
+set local search_path = pg_catalog,grillad_ret;
+
+create table grillad_ret.program(
+ id uuid primary key default gen_random_uuid(), org uuid not null, site uuid not null,
+ unique(org,site), foreign key(org,site) references grillad_private.enabled_sites(org,site),
+ join_code text unique not null default replace(gen_random_uuid()::text,'-',''),
+ revision int not null default 0, active boolean not null default true,
+ created_at timestamptz not null default now()
+);
+create table grillad_ret.rules(
+ pid uuid references program, rev int, primary key(pid,rev),
+ name text not null check(length(name) between 1 and 60 and name !~ '[[:cntrl:]<>]'),
+ reward text not null check(length(reward) between 1 and 120 and reward !~ '[[:cntrl:]<>]'),
+ threshold int not null check(threshold between 1 and 10000),
+ minimum int not null check(minimum between 0 and 1000000000),
+ unit int not null check(unit between 0 and 1000000000),
+ bonus int not null check(bonus between 0 and threshold),
+ quiet_start int not null check(quiet_start between 0 and 23),
+ quiet_end int not null check(quiet_end between quiet_start+1 and 24),
+ cap int not null check(cap between 1 and 10000),
+ items uuid[] not null check(cardinality(items)<=50), item_names text[] not null check(cardinality(item_names)=cardinality(items)),
+ days int[] not null check(cardinality(days)<=7 and days <@ array[1,2,3,4,5,6,7]),
+ valid_from date, valid_until date, check(valid_from is null or valid_until is null or valid_from<=valid_until),
+ referral_limit int not null check(referral_limit between 0 and 5),
+ cost int check(cost between 0 and 1000000000), actor uuid not null, at timestamptz not null default now()
+);
+create table grillad_ret.member(
+ id uuid primary key default gen_random_uuid(), pid uuid not null references program,
+ unique(pid,id), code text not null unique default left(replace(gen_random_uuid()::text,'-',''),12),
+ secret_hash bytea unique not null, referral text unique not null default replace(gen_random_uuid()::text,'-',''),
+ sponsor uuid, foreign key(pid,sponsor) references member(pid,id), check(id<>sponsor),
+ active boolean not null default true, joined timestamptz not null default now(),
+ token_hash bytea unique, expires_at timestamptz, check((token_hash is null)=(expires_at is null))
+);
+create table grillad_ret.prefs(
+ pid uuid not null, mid uuid not null, foreign key(pid,mid) references member(pid,id),
+ channel text not null check(channel in ('push','sms','whatsapp','email')), enabled boolean not null,
+ rev int not null, foreign key(pid,rev) references rules(pid,rev),
+ consent_version int not null default 1 check(consent_version=1),
+ actor uuid, verbal boolean not null, at timestamptz not null default clock_timestamp(),
+ seq bigint generated always as identity primary key, check(verbal=(actor is not null))
+);
+create index prefs_latest on prefs(mid,channel,seq desc);
+create table grillad_ret.order_link(
+ pid uuid not null, mid uuid not null, rev int not null, operation uuid not null,
+ primary key(pid,operation),foreign key(pid,mid) references member(pid,id),
+ foreign key(pid,rev) references rules(pid,rev),
+ amount bigint not null check(amount>0), eligible_amount bigint not null check(eligible_amount between 0 and amount), actor uuid not null, at timestamptz not null default now()
+);
+create table grillad_ret.ledger(
+ seq bigint generated always as identity primary key, pid uuid not null, mid uuid not null, rev int not null,
+ foreign key(pid,mid) references member(pid,id),foreign key(pid,rev) references rules(pid,rev),
+ operation uuid not null, kind text not null check(kind in ('earn','welcome','referral','redeem','reverse')),
+ delta bigint not null check(delta<>0), actor uuid not null, at timestamptz not null default clock_timestamp(),
+ inverse bigint unique references ledger(seq), proof bytea, cost int,
+ check((kind='reverse')=(inverse is not null)),check((kind='redeem')=(proof is not null)),
+ check((kind in ('earn','welcome','referral'))=(delta>0))
+);
+-- A receipt may grant a welcome bonus and a purchase credit to the same member.
+-- Each positive entry is reversible exactly once through UNIQUE(inverse).
+create unique index one_origin on ledger(pid,operation,mid,kind) where kind<>'reverse';
+create unique index one_redemption on ledger(pid,operation) where kind='redeem';
+create unique index one_token on ledger(proof) where kind='redeem';
+create unique index one_welcome on ledger(mid) where kind='welcome';
+create index ledger_history on ledger(mid,seq desc);
+create table grillad_ret.audit(
+ seq bigint generated always as identity primary key, pid uuid not null references program, rev int not null,
+ actor uuid, op text not null, mid uuid, at timestamptz not null default clock_timestamp(),
+ foreign key(pid,mid) references member(pid,id)
+);
+create table grillad_ret.campaign(
+ pid uuid references program, event uuid, primary key(pid,event), actor uuid not null, rev int not null,
+ segment text not null, channel text not null, message text not null check(length(message) between 1 and 300 and message !~ '[[:cntrl:]<>]'),
+ at timestamptz not null default clock_timestamp(), foreign key(pid,rev) references rules(pid,rev)
+);
+-- Simulation ledger only. There is no delivery address, dispatcher or queue consumer.
+create table grillad_ret.simulation(
+ pid uuid not null, event uuid not null, mid uuid not null, primary key(pid,event,mid),
+ foreign key(pid,event) references campaign(pid,event),foreign key(pid,mid) references member(pid,id),
+ at timestamptz not null default clock_timestamp()
+);
+create index simulation_limit on simulation(mid,at);
+create table grillad_ret.feedback(
+ pid uuid,mid uuid,foreign key(pid,mid) references member(pid,id),rating int not null check(rating between 1 and 5),
+ at timestamptz not null default clock_timestamp(),primary key(pid,mid)
+);
+create table grillad_ret.quota(bucket bigint, tag text, hits int not null default 1,primary key(bucket,tag));
+create function grillad_ret.immutable() returns trigger language plpgsql as $$
+begin raise exception 'GRILLAD_RET_IMMUTABLE' using errcode='42501'; end $$;
+do $$
+declare t text;
+begin
+ foreach t in array array['program','rules','member','prefs','order_link','ledger','audit','campaign','simulation','feedback','quota'] loop
+  execute format('alter table grillad_ret.%I enable row level security',t);
+  if t not in ('program','member','quota') then
+   execute format('create trigger immutable before update or delete on grillad_ret.%I for each row execute function grillad_ret.immutable()',t);
+  end if;
+ end loop;
+end $$;
+
+create function grillad_ret.digest(v text) returns bytea language sql immutable strict set search_path=pg_catalog as $$
+ select sha256(convert_to(v,'UTF8'))
+$$;
+create function grillad_ret.balance(m uuid) returns bigint language sql stable set search_path=pg_catalog,grillad_ret,pg_temp as $$
+ select coalesce(sum(delta),0)::bigint from ledger where mid=m
+$$;
+create function grillad_ret.live(o uuid,s uuid) returns boolean language sql stable set search_path=pg_catalog as $$
+ select count(*)=1 and bool_and((p.code like 'grillad_premium_%' or
+   (select count(*) from grillad_private.enabled_sites where org=o and enabled)=1) and
+   (p.code,p.amount_fcfa,p.billing_period::text) in
+   (('grillad_access_month',2000,'monthly'),('grillad_access_year',24000,'yearly'),
+    ('grillad_premium_month',6000,'monthly'),('grillad_premium_year',60000,'yearly')))
+ from famille_core.applications a join famille_core.organization_apps oa on oa.app_id=a.id and oa.organization_id=o and oa.status='active'
+ join famille_core.organizations g on g.id=o and g.status='active'
+ join famille_core.locations l on l.organization_id=o and l.id=s and l.status='active'
+ join grillad_private.enabled_sites e on e.org=o and e.site=s and e.enabled
+ join famille_core.subscriptions b on b.organization_id=o and b.app_id=a.id
+ join famille_core.plans p on p.id=b.plan_id and p.app_id=a.id and p.status='active'
+ where a.code='grillad' and a.status='active' and
+ ((b.status='active' and (b.starts_at is null or b.starts_at<=now()) and (b.ends_at is null or b.ends_at>=now())) or
+ (b.status='past_due' and b.grace_until>=now()))
+$$;
+create function grillad_ret.rule_open(r rules, ts timestamptz) returns boolean language sql immutable set search_path=pg_catalog as $$
+ select (r.valid_from is null or (ts at time zone 'Africa/Douala')::date>=r.valid_from)
+ and (r.valid_until is null or (ts at time zone 'Africa/Douala')::date<=r.valid_until)
+$$;
+create function grillad_ret.settings(p program) returns jsonb language sql stable set search_path=pg_catalog,grillad_ret,pg_temp as $$
+ select (to_jsonb(r)-'pid'-'actor'-'rev'-'at'-'cost')||jsonb_build_object('configured',true,'active',p.active,
+ 'revision',p.revision,'join_open',p.active and rule_open(r,clock_timestamp()),'join',p.join_code,'site_name',l.name)
+ from rules r join famille_core.locations l on l.id=p.site and l.organization_id=p.org
+ where r.pid=p.id and r.rev=p.revision
+$$;
+create function grillad_ret.view_card(p program,m member,personal boolean) returns jsonb
+ language sql stable set search_path=pg_catalog,grillad_ret,pg_temp as $$
+ select settings(p)||jsonb_build_object('card',m.code,'balance',balance(m.id),
+ 'available',balance(m.id)>=r.threshold,'generated_at',clock_timestamp(),
+ 'history',coalesce((select jsonb_agg(to_jsonb(x) order by x.at desc) from
+ (select at,kind,delta from ledger where mid=m.id order by seq desc limit 30) x),'[]'::jsonb))||
+ case when personal then jsonb_build_object('referral',m.referral,'consents',
+ coalesce((select jsonb_object_agg(x.channel,x.enabled) from
+ (select distinct on(channel) channel,enabled from prefs where mid=m.id order by channel,seq desc)x),'{}'::jsonb))
+ else '{}'::jsonb end from rules r where r.pid=p.id and r.rev=p.revision
+$$;
+create function grillad_ret.preference(p program,m member,j jsonb,u uuid) returns void
+ language plpgsql set search_path=pg_catalog,grillad_ret,pg_temp as $$
+begin
+ if coalesce(j->>'channel','') not in ('push','sms','whatsapp','email')
+ or jsonb_typeof(j->'enabled') is distinct from 'boolean'
+ or (u is not null and j->'verbal' is distinct from 'true'::jsonb) then
+ raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+ -- The program row is locked by the caller. A retried preference does
+ -- not count as an additional opt-out or reattribute customer consent.
+ if (select enabled from prefs where mid=m.id and channel=j->>'channel' order by seq desc limit 1)
+      is not distinct from (j->>'enabled')::boolean then return;end if;
+ insert into prefs(pid,mid,rev,channel,enabled,actor,verbal)
+ values(p.id,m.id,p.revision,j->>'channel',(j->>'enabled')::boolean,u,u is not null);
+end $$;
+-- Per-program serialisation is shared by checkouts, reversals, ticket spending and consent.
+create function grillad_ret.award(p program,l order_link) returns bigint
+language plpgsql set search_path=pg_catalog,grillad_ret,pg_temp as $$
+declare m member; r rules; n bigint; prior bigint;
+begin
+ select * into strict r from rules where pid=p.id and rev=l.rev;
+ select * into strict m from member where id=l.mid and pid=p.id;
+ if not m.active or l.eligible_amount<greatest(1,r.minimum) then return 0;end if;
+ n:=case when r.unit=0 then 1 else least(l.eligible_amount/r.unit,r.cap) end;
+ if n<1 then return 0;end if;
+ select count(*) into prior from ledger where mid=m.id and kind='earn';
+ insert into ledger(pid,mid,rev,operation,kind,delta,actor)
+ values(p.id,m.id,r.rev,l.operation,'earn',n,l.actor);
+ if prior=0 and r.bonus>0 and m.sponsor is not null and
+ exists(select 1 from member where pid=p.id and id=m.sponsor and active)
+ and (select count(*) from ledger where mid=m.sponsor and kind='referral' and at>=now()-interval '30 days')<r.referral_limit then
+  insert into ledger(pid,mid,rev,operation,kind,delta,actor) values
+   (p.id,m.id,r.rev,l.operation,'welcome',r.bonus,l.actor),
+   (p.id,m.sponsor,r.rev,l.operation,'referral',r.bonus,l.actor);
+  n:=n+r.bonus;
+ end if;
+ return n;
+end $$;
+
+create function grillad_ret.link_sale() returns trigger language plpgsql security definer
+set search_path=pg_catalog,grillad_ret,pg_temp as $$
+declare p program; m member; c grillad_private.cash_receipts; l order_link; r rules; n bigint:=0; eligible bigint:=0;
+begin
+ if new.action not in ('sell','sell_basket') or not(new.payload?'loyalty_card') then return new;end if;
+ select * into p from program where org=new.org and site=new.site for update;
+ if not found or not p.active or not live(new.org,new.site) then raise exception 'GRILLAD_RET_PAUSED' using errcode='22023';end if;
+ select * into m from member where pid=p.id and code=lower(new.payload->>'loyalty_card') and active;
+ if not found then raise exception 'GRILLAD_RET_CARD' using errcode='22023';end if;
+ select * into strict r from rules where pid=p.id and rev=p.revision;
+ select * into c from grillad_private.cash_receipts where org=p.org and site=p.site and source='direct'
+ and actor=new.actor and id=new.id and reversed_at is null;
+ if not found or c.amount is distinct from (new.result->>'total')::bigint
+ or c.amount is distinct from (select sum(total) from grillad_private.sales where org=p.org and site=p.site
+ and source='direct' and coalesce(direct_order,id)=new.id and cancelled_at is null and actor=c.actor)
+ then raise exception 'GRILLAD_RET_DENIED' using errcode='42501';end if;
+ if rule_open(r,c.recorded_at) and (cardinality(r.days)=0 or
+    extract(isodow from c.recorded_at at time zone 'Africa/Douala')::int=any(r.days)) then
+  select coalesce(sum(total),0) into eligible from grillad_private.sales
+  where org=p.org and site=p.site and actor=c.actor and source='direct'
+    and coalesce(direct_order,id)=new.id and cancelled_at is null and
+    (cardinality(r.items)=0 or item=any(r.items));
+ end if;
+ insert into order_link(pid,mid,rev,operation,amount,eligible_amount,actor)
+ values(p.id,m.id,p.revision,new.id,c.amount,eligible,new.actor) returning * into l;
+ if c.method='cash' then n:=award(p,l);end if;
+ new.result:=new.result||jsonb_build_object('loyalty',jsonb_build_object('earned',n,'eligible_amount',eligible,'balance',balance(m.id),
+ 'threshold',r.threshold,'reward',r.reward,'pending',c.method<>'cash','revision',r.rev));
+ return new;
+end $$;
+create trigger grillad_sale_retention before insert on grillad_private.events
+ for each row when(new.action in ('sell','sell_basket') and new.payload?'loyalty_card') execute function grillad_ret.link_sale();
+
+create function grillad_ret.reconcile() returns trigger language plpgsql security definer
+set search_path=pg_catalog,grillad_ret,pg_temp as $$
+declare p program; l order_link;
+begin
+ if new.source<>'direct' then return new;end if;
+ select g.* into p from program g join order_link x on x.pid=g.id and x.operation=new.id
+ where g.org=new.org and g.site=new.site for update of g;
+ if not found then return new;end if;
+ select * into strict l from order_link where pid=p.id and operation=new.id;
+ if new.reversed_at is not null and old.reversed_at is null then
+  -- A negative loyalty balance blocks further use. It is never a financial claim.
+  insert into ledger(pid,mid,rev,operation,kind,delta,actor,inverse)
+  select pid,mid,rev,operation,'reverse',-delta,new.reversed_by,seq from ledger
+  where pid=p.id and operation=l.operation and kind in ('earn','referral','welcome');
+  update member set token_hash=null,expires_at=null where pid=p.id and id in
+   (select mid from ledger where pid=p.id and operation=l.operation and kind='reverse');
+ elsif new.reversed_at is null and old.reconciled_at is null and new.reconciled_at is not null and new.method<>'cash' then
+  perform award(p,l);
+ end if;
+ return new;
+end $$;
+create trigger grillad_reconcile_retention after update of reversed_at,reconciled_at on grillad_private.cash_receipts
+ for each row execute function grillad_ret.reconcile();
+
+create function public.grillad_retention_sale(p_org uuid,p_site uuid,p_event uuid,p_action text,p_payload jsonb)
+returns jsonb language plpgsql security definer set search_path=pg_catalog,grillad_ret,pg_temp as $$
+declare result_doc jsonb;
+begin
+ if p_action is null or p_action not in ('sell','sell_basket') or coalesce(p_payload->>'loyalty_card','') !~* '^[0-9a-f]{12}$'
+ then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+ perform public.grillad_action(p_org,p_site,p_event,p_action,p_payload);
+ select e.result into strict result_doc from grillad_private.events e
+ where org=p_org and site=p_site and id=p_event and actor=auth.uid() and action=p_action and payload=p_payload;
+ if not(result_doc?'loyalty') then raise exception 'GRILLAD_RET_REPLAY' using errcode='22023';end if;
+ return result_doc;
+end $$;
+
+-- Customer RPC is callable only by the isolated edge process. A join QR cannot spend.
+create function public.grillad_retention_card(p_action text,p_payload jsonb,p_rate text)
+returns jsonb language plpgsql security definer set search_path=pg_catalog,grillad_ret,pg_temp as $$
+declare p program; m member; sponsor_id uuid; secret text:=p_payload->>'key'; ticket text; n int;
+ j jsonb:=p_payload; bucket_id bigint:=floor(extract(epoch from clock_timestamp())/60); x uuid;
+begin
+ if p_rate is null or p_rate !~ '^[0-9a-f]{64}$' or p_action is null or jsonb_typeof(j) is distinct from 'object'
+ or octet_length(j::text)>2048 then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+ delete from quota where bucket<bucket_id-1;
+ insert into quota as q(bucket,tag) values(bucket_id,p_rate)
+ on conflict(bucket,tag) do update set hits=q.hits+1 returning hits into n;
+ if n>60 then return '{"error":"GRILLAD_RET_RATE"}';end if;
+ if p_action in ('info','join') then
+  select id into x from program where join_code=j->>'join';
+ else
+  select pid into x from member where secret_hash=digest(secret) and active;
+ end if;
+ select * into p from program where id=x for update;
+ if not found or (p_action in ('info','join') and p.join_code is distinct from (j->>'join'))
+ then return '{"error":"GRILLAD_RET_CARD"}';end if;
+ -- Withdrawal is always possible, including after suspension of a site or plan.
+ if not live(p.org,p.site) and not (p_action='disable' or (p_action='consent' and j->'enabled' is not distinct from 'false'::jsonb))
+ then return '{"error":"GRILLAD_RET_DENIED"}';end if;
+ if p_action='info' then return settings(p);end if;
+ if secret is null or secret !~ '^[0-9a-f]{64}$' then return '{"error":"GRILLAD_RET_CARD"}';end if;
+ select * into m from member where secret_hash=digest(secret);
+ if p_action='join' then
+  if not p.active or not (select rule_open(r,clock_timestamp()) from rules r where r.pid=p.id and r.rev=p.revision)
+  then return '{"error":"GRILLAD_RET_PAUSED"}';end if;
+  if j->'accepted' is distinct from 'true'::jsonb then return '{"error":"GRILLAD_RET_DENIED"}';end if;
+  if m.id is null then
+   if j->'revision' is distinct from to_jsonb(p.revision) then return '{"error":"GRILLAD_RET_VERSION"}';end if;
+   if nullif(j->>'referral','') is not null then
+    -- This tag is local to the programme and minute, independent of the member.
+    insert into quota as q(bucket,tag) values(bucket_id,'ref:'||encode(digest(p.id::text||p_rate||bucket_id::text),'hex'))
+    on conflict(bucket,tag) do update set hits=q.hits+1 returning hits into n;
+    if n>1 then return '{"error":"GRILLAD_RET_RATE"}';end if;
+    select id into sponsor_id from member where pid=p.id and referral=j->>'referral' and active;
+    if not found then return '{"error":"GRILLAD_RET_REFERRAL"}';end if;
+   end if;
+   insert into member(pid,secret_hash,sponsor) values(p.id,digest(secret),sponsor_id) returning * into m;
+   insert into audit(pid,rev,mid,op) values(p.id,p.revision,m.id,'join');
+  elsif nullif(j->>'referral','') is not null and not exists
+   (select 1 from member where pid=p.id and id=m.sponsor and referral=j->>'referral') then
+   return '{"error":"GRILLAD_RET_REFERRAL"}';
+  end if;
+ end if;
+ if m.id is null or not m.active or m.pid<>p.id then return '{"error":"GRILLAD_RET_CARD"}';end if;
+ case p_action
+ when 'card','join' then null;
+ when 'rotate' then
+  update member set code=left(replace(gen_random_uuid()::text,'-',''),12),
+   token_hash=null,expires_at=null where id=m.id returning * into m;
+  insert into audit(pid,rev,mid,op) values(p.id,p.revision,m.id,'rotate');
+ when 'disable' then
+  update member set active=false,token_hash=null,expires_at=null where id=m.id;
+  insert into audit(pid,rev,mid,op) values(p.id,p.revision,m.id,'disable');
+  return '{"disabled":true}';
+ when 'consent' then
+  perform preference(p,m,j,null);
+  if not live(p.org,p.site) then return '{"enabled":false}';end if;
+ when 'feedback' then
+  if coalesce(j->>'rating','') !~ '^[1-5]$' then return '{"error":"GRILLAD_RET_INPUT"}';end if;
+  insert into feedback(pid,mid,rating) values(p.id,m.id,(j->>'rating')::int) on conflict do nothing;
+  return '{"recorded":true}';
+ when 'reserve' then
+  if balance(m.id)<(select threshold from rules where pid=p.id and rev=p.revision)
+  then return '{"error":"GRILLAD_RET_REWARD"}';end if;
+  ticket:=replace(gen_random_uuid()::text,'-','');
+  update member set token_hash=digest(ticket),expires_at=clock_timestamp()+interval '90 seconds'
+   where id=m.id returning * into m;
+  return jsonb_build_object('token',ticket,'expires_at',m.expires_at,'server_at',clock_timestamp());
+ else raise exception 'GRILLAD_RET_INPUT' using errcode='22023';
+ end case;
+ return view_card(p,m,true)||case when p_action='join' then jsonb_build_object('key',secret) else '{}'::jsonb end;
+end $$;
+-- Only net, confirmed direct operations can contribute to any member cohort.
+create view grillad_ret.visits as
+ select l.pid,l.mid,l.operation,l.amount,l.rev,l.at,
+   extract(hour from l.at at time zone 'Africa/Douala')::int >= r.quiet_start
+   and extract(hour from l.at at time zone 'Africa/Douala')::int < r.quiet_end as quiet
+ from order_link l join rules r on r.pid=l.pid and r.rev=l.rev
+ join program p on p.id=l.pid
+ join grillad_private.cash_receipts c on c.org=p.org and c.site=p.site and c.source='direct'
+ and c.id=l.operation and c.reversed_at is null and (c.method='cash' or c.reconciled_at is not null);
+
+create function grillad_ret.segment(p program) returns table(mid uuid,regular boolean,inactive boolean,near boolean,quiet boolean)
+ language sql stable set search_path=pg_catalog,grillad_ret,pg_temp as $$
+ with activity as (
+  select mid,count(*) n,min(at) first_at,max(at) last_at,bool_or(quiet) quiet from visits where pid=p.id group by mid
+ )
+ select m.id,coalesce(v.n>=3,false),
+  coalesce(v.last_at+case when v.n>=3 then greatest(interval '1 day',2*(v.last_at-v.first_at)/(v.n-1)::double precision)
+   else interval '30 days' end<now(),false),
+  (balance(m.id) between greatest(1,r.threshold-1) and r.threshold-1),
+  coalesce(v.quiet,false)
+ from member m join rules r on r.pid=m.pid and r.rev=p.revision left join activity v on v.mid=m.id
+ where m.pid=p.id and m.active
+$$;
+
+create function grillad_ret.report(p program,j jsonb) returns jsonb
+ language plpgsql stable set search_path=pg_catalog,grillad_ret,pg_temp as $$
+declare
+ d date:=(clock_timestamp() at time zone 'Africa/Douala')::date;
+ lo timestamptz:=coalesce((j->>'from')::date,d-29)::timestamp at time zone 'Africa/Douala';
+ hi timestamptz:=(coalesce((j->>'to')::date,d)+1)::timestamp at time zone 'Africa/Douala';
+ out_doc jsonb;
+begin
+ if hi<=lo or hi-lo>interval '366 days' then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+ with v as (select * from visits where pid=p.id and at>=lo and at<hi),
+ logs as (select * from ledger where pid=p.id and at>=lo and at<hi),
+ direct as (select c.amount from grillad_private.cash_receipts c where c.org=p.org and c.site=p.site and
+   c.reversed_at is null and c.source='direct' and (c.method='cash' or c.reconciled_at is not null) and
+   c.recorded_at>=lo and c.recorded_at<hi and not exists(select 1 from order_link where pid=p.id and operation=c.id)),
+ groups_now as (select * from segment(p)),
+ firsts as (
+  select mid,min(at) first_visit from visits where pid=p.id group by mid
+  having min(at)>=lo and min(at)<hi
+ ),
+ maturity as (
+  select window_days, count(f.mid) eligible, count(f.mid) filter(where exists(
+    select 1 from visits repeat_visit where repeat_visit.pid=p.id and repeat_visit.mid=f.mid
+    and repeat_visit.at>f.first_visit and repeat_visit.at<=f.first_visit+make_interval(days=>window_days)
+  )) returned
+  from unnest(array[30,60,90]) window_days
+  left join firsts f on f.first_visit+make_interval(days=>window_days)<=least(now(),hi)
+  group by window_days
+ ),
+ reconciliation as (
+  select coalesce(sum(l.delta),0) actual,
+   coalesce(sum(case when l.kind='redeem' then -b.threshold
+      when l.kind<>'reverse' and exists(select 1 from visits t where t.pid=p.id and t.operation=l.operation)
+      then case when l.kind='earn' then case when b.unit=0 then 1 else least(o.eligible_amount/b.unit,b.cap) end
+        else b.bonus end else 0 end),0) expected
+  from ledger l join rules b on b.pid=l.pid and b.rev=l.rev
+  left join order_link o on o.pid=l.pid and o.operation=l.operation where l.pid=p.id
+ )
+ select jsonb_build_object(
+ 'members',(select count(*) from member where pid=p.id and active),
+ 'joined',(select count(*) from member where pid=p.id and joined>=lo and joined<hi),
+ 'activated',(select count(distinct mid) from v),
+ 'returning',(select count(*) from (select mid from v group by mid having count(*)>=2) q),
+ 'visits',(select count(*) from v),'revenue',(select coalesce(sum(amount),0) from v),
+ 'non_member_revenue',(select coalesce(sum(amount),0) from direct),
+ 'non_member_visits',(select count(*) from direct),
+ 'average_basket',(select round(avg(amount),2) from v),
+ 'member_basket',(select round(avg(amount),2) from v),
+ 'frequency',(select round(count(*)::numeric/nullif(count(distinct mid),0),2) from v),
+ 'comparable',exists(select from v) and exists(select from direct),
+ 'ledger_balance',(select actual from reconciliation),
+ 'ledger_difference',(select actual-expected from reconciliation),
+ 'cohorts',(select jsonb_agg(jsonb_build_object('days',window_days,'eligible',eligible,'returned',returned,
+  'retention_pct',round(100.0*returned/nullif(eligible,0),2)) order by window_days) from maturity),
+ 'non_member_average_basket',(select round(avg(amount),2) from direct),
+ 'issued',(select coalesce(sum(delta),0) from logs where delta>0),
+ 'consumed',(select coalesce(-sum(delta),0) from logs where kind='redeem'),
+ 'reversed',(select coalesce(-sum(delta),0) from logs where kind='reverse'),
+ 'redeemed',(select count(*) from logs where kind='redeem'),
+ 'cost',(select case when count(cost)=count(*) then coalesce(sum(cost),0) end from logs where kind='redeem'),
+ 'anomalies',(select count(*) from member where pid=p.id and balance(id)<0),
+ 'regular',(select count(*) from groups_now where regular),
+ 'near',(select count(*) from groups_now where near),
+ 'inactive',(select count(*) from groups_now where inactive),
+ 'quiet',(select count(*) from v where quiet),
+ 'referrals',(select count(*) from logs l where kind='referral' and not exists(select from ledger x where x.inverse=l.seq)),
+ 'feedback',(select count(*) from feedback where pid=p.id and at>=lo and at<hi),
+ 'rating',(select round(avg(rating),2) from feedback where pid=p.id and at>=lo and at<hi),
+ 'optouts',(select count(*) from prefs where pid=p.id and not enabled and at>=lo and at<hi),
+ 'simulated',(select count(*) from simulation where pid=p.id and at>=lo and at<hi),
+ 'sent',0,'currency','FCFA','from',lo,'until',hi,'generated_at',clock_timestamp()
+ ) into out_doc;
+ return out_doc;
+end $$;
+
+create function public.grillad_retention(p_org uuid,p_site uuid,p_action text,p_payload jsonb)
+returns jsonb language plpgsql security definer set search_path=pg_catalog,grillad_ret,pg_temp as $$
+declare
+ u uuid:=auth.uid(); role_name text; p program; m member; r rules; j jsonb:=p_payload;
+ ev uuid; token_digest bytea; spent ledger; batch campaign; v text; old_rule rules; item_ids uuid[]; item_labels text[]; weekdays int[];
+begin
+ role_name:=grillad_private.scope(p_org,p_site);
+ if p_action is null or jsonb_typeof(j) is distinct from 'object' or octet_length(j::text)>4096 then
+  raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+ if role_name is null or not live(p_org,p_site) or (p_action not in ('status','lookup','redeem','consent')
+  and role_name<>'owner' and not(p_action='report' and role_name='manager')) then
+  raise exception 'GRILLAD_RET_DENIED' using errcode='42501';end if;
+
+ if p_action='publish' then
+  if j->'confirm' is distinct from 'true'::jsonb then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+  insert into program(org,site) values(p_org,p_site) on conflict(org,site) do nothing;
+ end if;
+ select * into p from program where org=p_org and site=p_site for update;
+ if not found then
+  if p_action='status' then return '{"configured":false,"active":false}';end if;
+  raise exception 'GRILLAD_RET_PAUSED' using errcode='22023';
+ end if;
+ select * into r from rules where pid=p.id and rev=p.revision;
+
+ case p_action
+ when 'status' then null;
+ when 'publish' then
+  old_rule:=r;
+  foreach v in array array['threshold','minimum','unit','bonus','quiet_start','quiet_end'] loop
+   if coalesce(j->>v,'') !~ '^[0-9]{1,10}$' then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+  end loop;
+  if jsonb_typeof(j->'name') is distinct from 'string' or jsonb_typeof(j->'reward') is distinct from 'string'
+  then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+  if p.revision>0 and exists(select from member where pid=p.id) and
+    ((j->>'threshold')::int<>old_rule.threshold or btrim(j->>'reward')<>old_rule.reward or (j->>'unit')::int<>old_rule.unit)
+    then raise exception 'GRILLAD_RET_VERSION' using errcode='22023';end if;
+  if jsonb_typeof(coalesce(j->'items','[]'))<>'array' or jsonb_typeof(coalesce(j->'days','[]'))<>'array' or
+    coalesce(j->>'cap','10000') !~ '^[0-9]{1,5}$' or coalesce(j->>'referral_limit','5') !~ '^[0-5]$'
+  then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+  foreach v in array array['valid_from','valid_until'] loop
+   if (j->>v) is not null and (j->>v) !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
+    raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+  end loop;
+  item_ids:=array(select value::uuid from jsonb_array_elements_text(coalesce(j->'items','[]')));
+  weekdays:=array(select value::int from jsonb_array_elements_text(coalesce(j->'days','[]')));
+  select coalesce(array_agg(i.name order by z.pos),'{}') into item_labels
+  from unnest(item_ids) with ordinality z(item_id,pos)
+  join grillad_private.items i on i.id=z.item_id and i.org=p.org and i.site=p.site and i.active;
+  if cardinality(item_labels)<>cardinality(item_ids) or cardinality(item_ids)>50 or
+   (select count(distinct x) from unnest(item_ids) x)<>cardinality(item_ids) or
+   (select count(distinct x) from unnest(weekdays) x)<>cardinality(weekdays) or
+   not(weekdays <@ array[1,2,3,4,5,6,7]) then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+  insert into rules(pid,rev,name,reward,threshold,minimum,unit,bonus,quiet_start,quiet_end,cost,actor,
+   cap,items,item_names,days,valid_from,valid_until,referral_limit)
+   values(p.id,p.revision+1,btrim(j->>'name'),btrim(j->>'reward'),(j->>'threshold')::int,
+   (j->>'minimum')::int,(j->>'unit')::int,(j->>'bonus')::int,(j->>'quiet_start')::int,(j->>'quiet_end')::int,
+   (j->>'cost')::int,u,coalesce((j->>'cap')::int,10000),item_ids,item_labels,weekdays,
+   (j->>'valid_from')::date,(j->>'valid_until')::date,coalesce((j->>'referral_limit')::int,5)) returning * into r;
+  update program set active=true,revision=r.rev where id=p.id returning * into p;
+  insert into audit(pid,rev,actor,op) values(p.id,p.revision,u,p_action);
+ when 'pause','resume','rotate' then
+  update program set active=case when p_action='rotate' then active else p_action='resume' end,
+   join_code=case when p_action='rotate' then replace(gen_random_uuid()::text,'-','') else join_code end
+   where id=p.id returning * into p;
+  insert into audit(pid,rev,actor,op) values(p.id,p.revision,u,p_action);
+ when 'lookup','consent' then
+  select * into m from member where pid=p.id and code=lower(j->>'card') and active;
+  if not found then raise exception 'GRILLAD_RET_CARD' using errcode='22023';end if;
+  if p_action='consent' then perform preference(p,m,j,u);end if;
+  return view_card(p,m,false);
+ when 'redeem' then
+  ev:=(j->>'event')::uuid;
+  if ev is null or coalesce(j->>'token','') !~ '^[0-9a-f]{32}$' then
+   raise exception 'GRILLAD_RET_REWARD' using errcode='22023';end if;
+  token_digest:=digest(j->>'token');
+  select * into spent from ledger where pid=p.id and operation=ev and kind='redeem';
+  if found then
+   if spent.actor<>u or spent.proof<>token_digest then raise exception 'GRILLAD_RET_REPLAY' using errcode='22023';end if;
+   return jsonb_build_object('redeemed',true,'balance',(select sum(delta) from ledger where mid=spent.mid and seq<=spent.seq),
+    'reward',(select reward from rules where pid=p.id and rev=spent.rev));
+  end if;
+  select * into m from member where pid=p.id and token_hash=token_digest and active and expires_at>clock_timestamp();
+  if not found or balance(m.id)<r.threshold then raise exception 'GRILLAD_RET_REWARD' using errcode='22023';end if;
+  insert into ledger(pid,mid,rev,operation,kind,delta,actor,proof,cost)
+   values(p.id,m.id,r.rev,ev,'redeem',-r.threshold,u,token_digest,r.cost);
+  update member set token_hash=null,expires_at=null where id=m.id;
+  return jsonb_build_object('redeemed',true,'balance',balance(m.id),'reward',r.reward);
+ when 'campaign' then
+  ev:=(j->>'event')::uuid;
+  if not p.active then raise exception 'GRILLAD_RET_PAUSED' using errcode='22023';end if;
+  if ev is null or coalesce(j->>'segment','') not in ('all','regular','inactive','near','quiet') or
+    coalesce(j->>'channel','') not in ('push','sms','whatsapp','email') or jsonb_typeof(j->'message') is distinct from 'string'
+  then raise exception 'GRILLAD_RET_INPUT' using errcode='22023';end if;
+  select * into batch from campaign where pid=p.id and event=ev;
+  if found then
+   if batch.actor<>u or batch.segment<>j->>'segment' or batch.channel<>j->>'channel' or batch.message<>btrim(j->>'message')
+   then raise exception 'GRILLAD_RET_REPLAY' using errcode='22023';end if;
+  else
+   insert into campaign(pid,event,rev,actor,segment,channel,message)
+    values(p.id,ev,p.revision,u,j->>'segment',j->>'channel',btrim(j->>'message')) returning * into batch;
+   insert into simulation(pid,event,mid)
+   select p.id,ev,s.mid from segment(p) s
+   where case batch.segment when 'all' then true when 'regular' then s.regular when 'inactive' then s.inactive
+    when 'near' then s.near when 'quiet' then s.quiet else false end
+    and (select enabled from prefs where mid=s.mid and channel=batch.channel order by seq desc limit 1) is true
+    and not exists(select 1 from simulation where mid=s.mid and at>=clock_timestamp()-interval '7 days');
+  end if;
+  return jsonb_build_object('simulated',(select count(*) from simulation where pid=p.id and event=ev),'sent',0);
+ when 'report' then return report(p,j);
+ else raise exception 'GRILLAD_RET_INPUT' using errcode='22023';
+ end case;
+ return settings(p)||case when role_name='owner' then jsonb_build_object('cost',r.cost) else '{}'::jsonb end;
+end $$;
+
+revoke all on all tables in schema grillad_ret from public,anon,authenticated,service_role;
+revoke all on all sequences in schema grillad_ret from public,anon,authenticated,service_role;
+revoke all on all functions in schema grillad_ret from public,anon,authenticated,service_role;
+revoke all on function public.grillad_retention(uuid,uuid,text,jsonb),
+ public.grillad_retention_sale(uuid,uuid,uuid,text,jsonb),public.grillad_retention_card(text,jsonb,text)
+ from public,anon,authenticated,service_role;
+grant execute on function public.grillad_retention(uuid,uuid,text,jsonb),
+ public.grillad_retention_sale(uuid,uuid,uuid,text,jsonb) to authenticated;
+grant execute on function public.grillad_retention_card(text,jsonb,text) to service_role;
+create or replace function grillad_private.snapshot(p_org uuid,p_site uuid,p_from date,p_to date)
+returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
+declare r text;u uuid:=auth.uid();v_items jsonb;v_sales jsonb;v_finance jsonb;v_cash jsonb;v_expenses jsonb;v_forecasts jsonb;v_target bigint;v_notices jsonb;v_inactive_items jsonb;v_cash_history jsonb;v_adjustments jsonb;v_dimensions jsonb;v_receipts jsonb;v_purchases jsonb;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if p_from is null or p_to is null or p_to<p_from or p_to-p_from>366 then raise exception 'GRILLAD_PERIOD' using errcode='22023';end if;
+ select coalesce(jsonb_agg(jsonb_build_object('id',i.id,'name',i.name,'family',i.family,'price',i.price,'prepared',i.prepared-i.adjustment_net,'adjustment_net',i.adjustment_net,'sold',i.sold,'remaining',i.prepared-i.sold-i.connect_reserved,
+   'variant_revision',coalesce(vr.revision,0),
+   'attributes',jsonb_strip_nulls(jsonb_build_object(
+     'type',vr.attributes->'type','cuisson',vr.attributes->'cuisson',
+     'portion',vr.attributes->'portion','assaisonnement',vr.attributes->'assaisonnement')))
+  ||case when r='seller' then '{}'::jsonb else jsonb_build_object('cost',i.cost,'cost_basis',i.cost_basis,'cost_components',i.cost_components,'cost_batch_units',i.cost_batch_units,'cost_quality',case when i.cost is null then 'incomplete' else 'estimated' end) end order by i.name),'[]'::jsonb) into v_items from grillad_private.items i
+ left join grillad_private.menu_variants vr on vr.item=i.id and vr.org=i.org and vr.site=i.site
+ where i.org=p_org and i.site=p_site and i.active;
+ select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'item',s.item,'qty',s.qty,'total',s.total,'actor',s.actor,'at',s.created_at,'cancelled',s.cancelled_at is not null,'source',s.source,'direct_order',s.direct_order) order by s.created_at desc),'[]'::jsonb) into v_sales from (select * from grillad_private.sales where org=p_org and site=p_site and (r<>'seller' or actor=u) and (created_at at time zone 'Africa/Douala')::date between p_from and p_to order by created_at desc limit 200) s;
+ if r<>'seller' then
+ select coalesce(jsonb_agg(to_jsonb(a) order by a.created_at desc),'[]'::jsonb) into v_adjustments from (select id,item,delta,reason,actor,created_at from grillad_private.stock_adjustments where org=p_org and site=p_site and (created_at at time zone 'Africa/Douala')::date between p_from and p_to order by created_at desc limit 200) a;
+ select coalesce(jsonb_agg(jsonb_build_object('id',i.id,'name',i.name,'family',i.family,'price',i.price) order by i.name),'[]'::jsonb) into v_inactive_items from grillad_private.items i where i.org=p_org and i.site=p_site and not i.active;
+ select coalesce(jsonb_agg(to_jsonb(h) order by h.closed_at desc),'[]'::jsonb) into v_cash_history from (select c.id,c.opened_at,c.closed_at,c.opening,c.expected,c.counted,c.counted-c.expected as difference,c.close_reason,coalesce((select cr.proposed_count from grillad_private.cash_recounts cr where cr.cash=c.id and cr.status='approved'),c.counted) as reviewed_counted,coalesce((select cr.proposed_count from grillad_private.cash_recounts cr where cr.cash=c.id and cr.status='approved'),c.counted)-c.expected as reviewed_difference,coalesce((select jsonb_agg(jsonb_build_object('id',cr.id,'requester',cr.requester,'proposed_count',cr.proposed_count,'reason',cr.reason,'status',cr.status,'decision_reason',cr.decision_reason) order by cr.created_at desc) from grillad_private.cash_recounts cr where cr.cash=c.id),'[]'::jsonb) as recounts from grillad_private.cash c where c.org=p_org and c.site=p_site and c.closed_at is not null and (c.closed_at at time zone 'Africa/Douala')::date between p_from and p_to order by c.closed_at desc limit 200) h;
+ select jsonb_build_object('ca',coalesce(sum(total),0),'encaissements',(select coalesce(sum(amount),0) from grillad_private.cash_receipts where org=p_org and site=p_site and reversed_at is null and method='cash' and (recorded_at at time zone 'Africa/Douala')::date between p_from and p_to),'sales_count',count(distinct (site,coalesce(direct_order,id))) filter(where source='direct')+count(distinct connect_order) filter(where source='connect'),'direct_ca',coalesce(sum(total) filter(where source='direct'),0),'connect_ca',coalesce(sum(total) filter(where source='connect'),0),'cost',case when count(*) filter(where cost is null)>0 then null else coalesce(sum(qty*cost),0) end,'charges',(select coalesce(sum(value),0) from grillad_private.expenses where org=p_org and site=p_site and cancelled_at is null and (created_at at time zone 'Africa/Douala')::date between p_from and p_to)) into v_finance from grillad_private.sales where org=p_org and site=p_site and cancelled_at is null and (created_at at time zone 'Africa/Douala')::date between p_from and p_to;
+ select jsonb_build_object('id',c.id,'opening',c.opening,'expected',c.opening+coalesce((select sum(amount) from grillad_private.cash_receipts where cash=c.id and reversed_at is null and method='cash'),0)-coalesce((select sum(value) from grillad_private.expenses where cash=c.id and cancelled_at is null),0)) into v_cash from grillad_private.cash c where org=p_org and site=p_site and closed_at is null;
+ select coalesce(jsonb_agg(to_jsonb(e) order by e.created_at desc),'[]'::jsonb) into v_expenses from (select id,label,value,cash,actor,category,receipt_reference,case when cancelled_at is null then 'paid' else 'cancelled' end status,created_at,cancelled_at,cancelled_by,cancel_reason from grillad_private.expenses where org=p_org and site=p_site and (created_at at time zone 'Africa/Douala')::date between p_from and p_to order by created_at desc limit 200) e;
+ v_finance:=v_finance||jsonb_build_object('mtn_declared',(select coalesce(sum(amount),0) from grillad_private.cash_receipts where org=p_org and site=p_site and reversed_at is null and method='mtn_momo' and (recorded_at at time zone 'Africa/Douala')::date between p_from and p_to),'orange_declared',(select coalesce(sum(amount),0) from grillad_private.cash_receipts where org=p_org and site=p_site and reversed_at is null and method='orange_money' and (recorded_at at time zone 'Africa/Douala')::date between p_from and p_to),'mobile_pending',(select coalesce(sum(amount),0) from grillad_private.cash_receipts where org=p_org and site=p_site and reversed_at is null and method<>'cash' and reconciled_at is null and (recorded_at at time zone 'Africa/Douala')::date between p_from and p_to));
+ select coalesce(jsonb_agg(to_jsonb(q) order by q.recorded_at desc),'[]'::jsonb) into v_receipts from (select id,source,amount,method,cash,actor,recorded_at,reversed_at,reverse_reason,reconciled_at from grillad_private.cash_receipts where org=p_org and site=p_site and (recorded_at at time zone 'Africa/Douala')::date between p_from and p_to order by recorded_at desc limit 200) q;
+ if r<>'seller' then select coalesce(jsonb_agg(to_jsonb(q) order by q.received_at desc),'[]'::jsonb) into v_purchases from (select id,supplier,input_name,unit,quantity,amount,round(amount/quantity,2) unit_cost_estimate,actor,receipt_reference,received_at,cancelled_at,cancel_reason from grillad_private.purchases where org=p_org and site=p_site and (received_at at time zone 'Africa/Douala')::date between p_from and p_to order by received_at desc limit 200)q;end if;
+ select amount into v_target from grillad_private.targets where org=p_org and site=p_site and day=p_to;
+ select coalesce(jsonb_agg(jsonb_build_object('kind',t.kind,'subject',t.subject,'day',t.day,'amount',t.amount,'actual',coalesce(a.actual,0),'label',case when t.kind='item' then coalesce((select i.name from grillad_private.items i where i.org=p_org and i.site=p_site and i.id::text=t.subject),t.subject) else t.subject end) order by t.kind,t.subject),'[]'::jsonb) into v_dimensions from grillad_private.dimension_targets t left join lateral(select sum(s.total) actual from grillad_private.sales s join grillad_private.items i on i.id=s.item and i.org=s.org and i.site=s.site where s.org=t.org and s.site=t.site and s.cancelled_at is null and (s.created_at at time zone 'Africa/Douala')::date=t.day and ((t.kind='item' and s.item::text=t.subject) or (t.kind='family' and i.family=t.subject) or (t.kind='seller' and s.actor::text=t.subject))) a on true where t.org=p_org and t.site=p_site and t.day=p_to;
+ select coalesce(jsonb_agg(jsonb_build_object('item',i.id,'name',i.name,'quantity',case when d.observed>=3 then ceil(d.mean)::bigint else null end,'days',d.observed)),'[]'::jsonb) into v_forecasts
+ from grillad_private.items i cross join lateral (select count(*) observed,avg(q) mean from (select sum(s.qty) q from grillad_private.sales s where s.org=p_org and s.site=p_site and s.item=i.id and s.cancelled_at is null and (s.created_at at time zone 'Africa/Douala')::date<(now() at time zone 'Africa/Douala')::date and (s.created_at at time zone 'Africa/Douala')::date>=(now() at time zone 'Africa/Douala')::date-7 group by (s.created_at at time zone 'Africa/Douala')::date) daily) d
+ where i.org=p_org and i.site=p_site and i.active;
+ select coalesce(jsonb_agg(z),'[]'::jsonb) into v_notices from (select 'stock:'||id id,name||' : quantité épuisée' text from grillad_private.items where org=p_org and site=p_site and active and prepared=sold+connect_reserved union all select 'cash:'||id,'Écart de caisse à vérifier' from grillad_private.cash where org=p_org and site=p_site and closed_at is not null and counted<>expected and (closed_at at time zone 'Africa/Douala')::date=p_to) z;
+ else select jsonb_build_object('id',c.id) into v_cash from grillad_private.cash c where org=p_org and site=p_site and closed_at is null;
+ end if;
+ return jsonb_build_object('role',r,'items',v_items,'sales',v_sales,'finance',v_finance,'cash',v_cash,'cash_receipts',coalesce(v_receipts,'[]'::jsonb),'purchases',coalesce(v_purchases,'[]'::jsonb),'cash_history',coalesce(v_cash_history,'[]'::jsonb),'inactive_items',coalesce(v_inactive_items,'[]'::jsonb),'stock_adjustments',coalesce(v_adjustments,'[]'::jsonb),'expenses',coalesce(v_expenses,'[]'::jsonb),'forecasts',coalesce(v_forecasts,'[]'::jsonb),'notices',coalesce(v_notices,'[]'::jsonb),'target',v_target,'dimension_targets',coalesce(v_dimensions,'[]'::jsonb),'from',p_from,'to',p_to,'generated_at',now());
+end $$;
+
+-- run() checks the actor, drawer, stock, prices and event replay before inserting.
+-- A rejection here rolls back the entire statement, including all basket lines.
+create function grillad_private.check_sale_composition() returns trigger
+language plpgsql security definer set search_path=pg_catalog as $guard$
+declare
+ line jsonb;
+ requested jsonb;
+ current_revision bigint;
+ sku uuid;
+begin
+ -- Match variant_write() exactly, including when a variant does not exist yet.
+ perform pg_advisory_xact_lock(hashtextextended(new.org::text||':'||new.site::text,0));
+ for line in
+  select value from jsonb_array_elements(
+    case when new.action='sell' then jsonb_build_array(new.payload) else new.payload->'lines' end)
+ loop
+  if not (line ? 'variant_revision' or new.payload ? 'variant_revision') then continue; end if;
+  -- A basket-level revision, when supplied, applies to every line.
+  requested:=coalesce(line->'variant_revision',new.payload->'variant_revision');
+  if jsonb_typeof(requested) is distinct from 'number'
+     or (requested#>>'{}') !~ '^(0|[1-9][0-9]{0,18})$'
+     or (new.payload ? 'variant_revision' and
+         (jsonb_typeof(new.payload->'variant_revision') is distinct from 'number'
+          or new.payload->>'variant_revision' is distinct from (requested#>>'{}'))) then
+   raise exception 'MENU_VARIANT_INVALID' using errcode='22023';
+  end if;
+  sku:=(line->>'item')::uuid;
+  perform 1 from grillad_private.items i
+   where i.id=sku and i.org=new.org and i.site=new.site and i.active for update;
+  if not found then raise exception 'GRILLAD_ITEM' using errcode='42501';end if;
+  select v.revision into current_revision from grillad_private.menu_variants v
+   where v.item=sku and v.org=new.org and v.site=new.site for share;
+  if coalesce(current_revision,0)::text is distinct from (requested#>>'{}') then
+   raise exception 'MENU_VARIANT_STALE' using errcode='22023';
+  end if;
+ end loop;
+ return new;
+end $guard$;
+revoke all on function grillad_private.check_sale_composition() from public,anon,authenticated;
+create trigger grillad_check_sale_composition before insert on grillad_private.events
+ for each row when (new.action in ('sell','sell_basket'))
+ execute function grillad_private.check_sale_composition();
+-- Default privileges of the managed environment may differ from a new local database.
+revoke all on function public.grillad_employee_delegation_authority(uuid,uuid),
+ grillad_private.employee_delegation_authority(uuid,uuid) from service_role;
+revoke all on function grillad_private.check_sale_composition() from service_role;
+do $policy$
+declare s text; r text;
+begin
+ foreach s in array array[
+  'public.grillad_retention(uuid,uuid,text,jsonb)',
+  'public.grillad_retention_sale(uuid,uuid,uuid,text,jsonb)',
+  'public.grillad_retention_card(text,jsonb,text)',
+  'public.grillad_employee_delegation_authority(uuid,uuid)',
+  'grillad_private.check_sale_composition()'
+ ] loop
+  foreach r in array array['anon','authenticated','service_role'] loop
+   if has_function_privilege(r,s,'execute') is distinct from
+     (case when s like '%check_sale_composition%' then false
+           when s like '%retention_card%' then r='service_role'
+           else r='authenticated' end)
+   then raise exception 'GRILLAD_RPC_SCOPE';end if;
+  end loop;
+ end loop;
+ if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace
+  where n.nspname='grillad_ret' and c.relkind in ('r','p') and not c.relrowsecurity)
+ then raise exception 'GRILLAD_RET_RLS';end if;
+end $policy$;
+
+commit;
