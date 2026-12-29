@@ -1,0 +1,36 @@
+{
+  "scope": "Synthétiques isolées sans données clients ni écran protégé",
+  "archives": [
+    {
+      "bytes": 201544,
+      "entries": 3,
+      "run": 52488044182,
+      "source": "8f49603c261a6c075f9a99e410f4d09b947e8bcb",
+      "sha256": "c10177d73413d11d9e5bbb8eefc73414d1d9c1d74ae19c04fe12a0d058ffcfd9",
+      "blob": "6df6b739286e481bc9c4d002d667f28f86a4e902",
+      "path": "qualification/15/scenes/52488044182.zip",
+      "workflow_sha": "fe11dffcc89e8760c826a63eda99ffa5faabd981",
+      "job": 162378905027,
+      "conclusion": "failure",
+      "sealed_artifact": 18131436719,
+      "sealed_api_digest": "sha256:866a6c2f100280894e42a16ba666ac1a922e42a267688ae2c84572a86ec935c9",
+      "files": [
+        {
+          "file": "26/scene-ardayprivacy.png",
+          "size": 108325,
+          "sha256": "0ba692bbcc3592e8669c7034ca7f4c9184b15d99d1426b1e10c58e6fb1aea7ae"
+        },
+        {
+          "file": "35/scene-ardayprivacy.png",
+          "size": 108935,
+          "sha256": "9b0b6cf85f126641b7814fd947d4cc7e97d4a35b3abb0c5c1c1ccdd9eb08f4c3"
+        },
+        {
+          "file": "source.txt",
+          "size": 52,
+          "sha256": "51a8f28ecc47d66a6c23613589d1c0450c39a0a033e61ddc84d85fcf4685dbd8"
+        }
+      ]
+    }
+  ]
+}
