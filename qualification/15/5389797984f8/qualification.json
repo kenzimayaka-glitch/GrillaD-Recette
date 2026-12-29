@@ -1,0 +1,149 @@
+{
+  "approved": false,
+  "distribution": false,
+  "signing_enabled": false,
+  "source_sha": "5389797984f82a76c006c3077c954c5ced95a66b",
+  "source_tree": "0a56e418d85eff369232ddef3ef8aca83f75d1f9",
+  "package": "cm.naxa.grillad",
+  "version": "1.0.4",
+  "code": 15,
+  "reference_kit": "cb998061cc848ebe26dcf77fcdeb41aef22adc8f",
+  "historic_head": "cb85d9435aa19f8c6deaa187a69218d04396d390",
+  "history_comparison": [
+    206,
+    0,
+    "ahead"
+  ],
+  "protected_source_id": null,
+  "approval": null,
+  "signed_apk": null,
+  "private_unsigned_apk": null,
+  "steps": [
+    {
+      "file": "apps/android/grillad/build.gradle.kts",
+      "prior": "472401b1a67cda7f3dc0c78e4edde2046afc2e32",
+      "candidate": "5ab858aa25fec13ede9afd364978aadf561147cd"
+    },
+    {
+      "file": "scripts/grillad/android-connected-recipe.sh",
+      "prior": "14d4b52c337e647c8a446906f8c7ce6658e19e9d",
+      "candidate": "14d4b52c337e647c8a446906f8c7ce6658e19e9d"
+    },
+    {
+      "file": "scripts/grillad/android-device-smoke.sh",
+      "prior": "3a104f92db374d2246a1131268aab3dcd511538b",
+      "candidate": "3a104f92db374d2246a1131268aab3dcd511538b"
+    },
+    {
+      "file": "scripts/grillad/android-distribution-smoke.sh",
+      "prior": "1ff1bd4fd766d6f90321d2c7e4047916237ac040",
+      "candidate": "1ff1bd4fd766d6f90321d2c7e4047916237ac040"
+    },
+    {
+      "file": "scripts/grillad/cloudflare-pages-build.mjs",
+      "prior": "ac6f09a09310e15302bb5c7b1c5aa3b1e6877cf7",
+      "candidate": "ac6f09a09310e15302bb5c7b1c5aa3b1e6877cf7"
+    },
+    {
+      "file": "scripts/grillad/firebase-gradle-ci.sh",
+      "prior": "b7d4124967c6c5e9e46647446a1ac49d76bb74a5",
+      "candidate": "b7d4124967c6c5e9e46647446a1ac49d76bb74a5"
+    },
+    {
+      "file": "scripts/grillad/gradle-ci.sh",
+      "prior": "1d204200937ef15db4659bec8538c967fd157c9f",
+      "candidate": "1d204200937ef15db4659bec8538c967fd157c9f"
+    },
+    {
+      "file": "scripts/grillad/local-real-setup.sh",
+      "prior": "b298e95a46b96ac7e1998416f48d767cbb9df611",
+      "candidate": "b298e95a46b96ac7e1998416f48d767cbb9df611"
+    }
+  ],
+  "private_proof_receiver": {
+    "approved": false,
+    "policy": null,
+    "lab_only": 52400124664,
+    "lab_code_sha": "85df0395415dbb787e514e72e0b1aa5e22bd1b4f",
+    "prior_integrity": {
+      "worker.mjs": "9ab0e11419b0ada206ac75b1790bda26d6d622dd0d900b1436bab5bd5d36b200",
+      "policy.mjs": "4cd1d0ee8950adfb24b93cf8d5ad77cb3da8e58da1adaa7ec7b7e95cb641b1ca",
+      "wrangler.json": "c56ca2566bcde0e9f9aa49ceebcfaaed30f2798c6103ccca92950b2834ad02cc",
+      "schema.sql": "797c21ff1d9abdc65c1a2b5ebe0bdeef4ee95a447c3145bed02369b08e9b73be"
+    }
+  },
+  "procedures": [
+    {
+      "workflow": ".github/workflows/grillad-android-connected.yml",
+      "group": ".github/workflows/grillad-android-connected.yml",
+      "blob": "c477af18f109404d67a2684fb28d2245b2f2492e",
+      "expected_tasks": 1,
+      "run": null,
+      "receipt": null
+    },
+    {
+      "workflow": ".github/workflows/grillad-android-device.yml",
+      "group": ".github/workflows/grillad-android-device.yml",
+      "blob": "3fc5afd96a463e781425bb677f12221463219a62",
+      "expected_tasks": 1,
+      "run": null,
+      "receipt": null
+    },
+    {
+      "workflow": ".github/workflows/grillad-android-navigation3.yml",
+      "group": ".github/workflows/grillad-android-navigation3.yml",
+      "blob": "829226955d91e394bfe980f0c2b6b3b312b979c8",
+      "expected_tasks": 1,
+      "run": null,
+      "receipt": null
+    },
+    {
+      "workflow": ".github/workflows/grillad-firebase.yml",
+      "group": ".github/workflows/grillad-firebase.yml",
+      "blob": "5e5715c03ce0972846172ce966b896c059820078",
+      "expected_tasks": 1,
+      "run": null,
+      "receipt": null
+    },
+    {
+      "workflow": ".github/workflows/grillad-foundation.yml",
+      "group": ".github/workflows/grillad-foundation.yml",
+      "blob": "3cd5150b1fbeb8b315c98eaf33ac25a1b9c726f9",
+      "expected_tasks": 16,
+      "run": null,
+      "receipt": null
+    },
+    {
+      "workflow": ".github/workflows/grillad-local-real.yml",
+      "group": ".github/workflows/grillad-local-real.yml",
+      "blob": "8bade235d61c37d1193522bd1c330aad53213de6",
+      "expected_tasks": 20,
+      "run": null,
+      "receipt": null
+    },
+    {
+      "workflow": ".github/workflows/grillad-naxa-replay.yml",
+      "group": ".github/workflows/grillad-naxa-replay.yml",
+      "blob": "c62755c88d8ccba17a25d98bd2e495c48e74f69f",
+      "expected_tasks": 2,
+      "run": null,
+      "receipt": null
+    },
+    {
+      "workflow": ".github/workflows/grillad-commercial-release.yml",
+      "group": "hosted-contract",
+      "blob": "de7a4eff2a25bb32c6ad4d34a3454d701028be0a",
+      "expected_tasks": 1,
+      "run": null,
+      "receipt": null
+    },
+    {
+      "workflow": ".github/workflows/grillad-commercial-release.yml",
+      "group": "signing-readiness",
+      "blob": "de7a4eff2a25bb32c6ad4d34a3454d701028be0a",
+      "expected_tasks": 1,
+      "run": null,
+      "receipt": null
+    }
+  ]
+}
