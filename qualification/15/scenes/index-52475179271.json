@@ -1,0 +1,314 @@
+{
+  "scope": "Synthétiques isolées sans données clients ni écran protégé",
+  "archives": [
+    {
+      "run": 52475179271,
+      "source": "5389797984f82a76c006c3077c954c5ced95a66b",
+      "bytes": 3274714,
+      "sha256": "3f92fb563612a37d2baaa633ca4e8ac6a9ae29663f4ff97d9fb1cb8f5694ded2",
+      "blob": "362094185d41698e9e3dfffdc26225a6950422c1",
+      "entries": 22,
+      "path": "qualification/15/scenes/52475179271.zip",
+      "workflow_sha": "25a83b17d76f64bb75039a7d1169f5662fc8778b",
+      "job": 162336083530,
+      "conclusion": "failure",
+      "sealed_artifact": 18125489137,
+      "sealed_api_digest": "sha256:8051cec4a0ea59fd7da9a659580db5a941fcd629c73e0bd33c0b77e6f779d2fe",
+      "files": [
+        {
+          "file": "26/pairs.txt",
+          "size": 1822,
+          "sha256": "fb20567800076c16fe9a2199c75369c6a839e57d588befd809580fe0cec3ae5b"
+        },
+        {
+          "file": "26/scene-choice.png",
+          "size": 73915,
+          "sha256": "cd52e824f07f7a33c07b3b2b6141052ad1f597705ec3ac2f35a4c3099753dcc1"
+        },
+        {
+          "file": "26/scene-cover.png",
+          "size": 464854,
+          "sha256": "7bb2badf2c61cbd1b311da1fe7195dbe703e2d2a380ee64354c9967767eed1eb"
+        },
+        {
+          "file": "26/scene-invalid.png",
+          "size": 96050,
+          "sha256": "cd653c2a0d7a2fc96b6139ac291dec43e89f667080e6fe43f8be793ea8276c87"
+        },
+        {
+          "file": "26/scene-pass.png",
+          "size": 263361,
+          "sha256": "f5cab5af8e5742101c67af466155f8e378b40302a8ec8755032a10e5a6219690"
+        },
+        {
+          "file": "26/scene-poster.png",
+          "size": 45837,
+          "sha256": "bd27b63b05f01156beae0b37942b7a1af3c02845b5669bdbf6c52dabd8197bce"
+        },
+        {
+          "file": "26/scene-review.png",
+          "size": 157844,
+          "sha256": "946864e3fabff6e1f435388abe6addffa7ba9ebe7e68451702db73094f15847e"
+        },
+        {
+          "file": "26/scene-rules.png",
+          "size": 264535,
+          "sha256": "493ca12415da0d3677757538098f4296d16f08a1684df6b931e14d3ed67810ea"
+        },
+        {
+          "file": "26/scene-signal.png",
+          "size": 160923,
+          "sha256": "477da893be5627272e9d11ca1c1f24258309563614bccc6883b087c910f6dd76"
+        },
+        {
+          "file": "26/scene-ticket.png",
+          "size": 156060,
+          "sha256": "ffaf60761d125a9614c03df3faf5dc03de43ae44f077baf60126c19bea336b07"
+        },
+        {
+          "file": "26/scene-variants.png",
+          "size": 75257,
+          "sha256": "0d53e7e6b9f042ed0904eb19007d5b82abbda7180c25f66592f8508b4fea70ac"
+        },
+        {
+          "file": "35/pairs.txt",
+          "size": 1826,
+          "sha256": "7ccbc6175f8804672edd8ceb8f780123227db7c7ef82706b9c17f798750ed937"
+        },
+        {
+          "file": "35/scene-choice.png",
+          "size": 79607,
+          "sha256": "c4520e833cc944997728376cf36ea2a4b77996ea5c073287e73adc060fffe76d"
+        },
+        {
+          "file": "35/scene-cover.png",
+          "size": 480224,
+          "sha256": "fa56bf442f88eab540a45092a738dcefdcb7bb9cf1aa28de50923354601eed6e"
+        },
+        {
+          "file": "35/scene-pass.png",
+          "size": 267502,
+          "sha256": "24df66f3e367dedbf609ea92519bb39e1e1cffb569a4df726d5ab3c0d1a00e24"
+        },
+        {
+          "file": "35/scene-poster.png",
+          "size": 51263,
+          "sha256": "97fde85eb733101a3eff6e0954f964879e4568a130ab342201b11da15fa1d8b4"
+        },
+        {
+          "file": "35/scene-review.png",
+          "size": 94520,
+          "sha256": "a3249dec029dd4c70ba2815b058a08d4071ff23a79e6cd9cdd9ab1773755d889"
+        },
+        {
+          "file": "35/scene-rules.png",
+          "size": 273120,
+          "sha256": "ad3b60df5499ee3157d884d4d4b1d4bcbfe4d3fc93ab655b678dd1691f7e549b"
+        },
+        {
+          "file": "35/scene-signal.png",
+          "size": 211070,
+          "sha256": "c6fb7d27fc9eb58df890851b2ade8be6a8e409f0f782ce5b228a5394f3d6af03"
+        },
+        {
+          "file": "35/scene-ticket.png",
+          "size": 90667,
+          "sha256": "c596cedeed66402d93f9ecd015d36a6e2a157046bc230200082282be46d7ff3c"
+        },
+        {
+          "file": "35/scene-variants.png",
+          "size": 79589,
+          "sha256": "edd4203e93425204319e401ed3b82ef3ce2ef3c1f5d987f8386750db32b99e86"
+        },
+        {
+          "file": "source.txt",
+          "size": 52,
+          "sha256": "69d928e73546f5da417eeaa57c0f738331cd813852644f6abf4fa3e9bcb7dd15"
+        }
+      ]
+    },
+    {
+      "run": 52476235575,
+      "source": "5389797984f82a76c006c3077c954c5ced95a66b",
+      "bytes": 1656683,
+      "sha256": "a2c186e5c60e2b614fdf03bdd142eb54d0d065306057f30e4aa1e7ec80fd6c72",
+      "blob": "b61785fbd21f9cb202a30744ca0d113847ec3429",
+      "entries": 11,
+      "path": "qualification/15/scenes/52476235575.zip",
+      "workflow_sha": "9d26763f41afc8dad9809973187d8a0bdb82d434",
+      "job": 162339548275,
+      "conclusion": "success",
+      "sealed_artifact": 18124809387,
+      "sealed_api_digest": "sha256:07b72515ac2a54dbf4a888946d1319844a28e721b4a1cea93094e4c6f3e2b435",
+      "files": [
+        {
+          "file": "26/scene-accessible.png",
+          "size": 135249,
+          "sha256": "4cb5b8a3685744ed8169b5549c694cc9c26c17c6efca0924d84c2eeb18de259f"
+        },
+        {
+          "file": "26/scene-pass.png",
+          "size": 263380,
+          "sha256": "7592b2b0aed12c1f84de83810116120b13fa3a18dfc41e36ec43e3f7f44617d2"
+        },
+        {
+          "file": "26/scene-rules.png",
+          "size": 265981,
+          "sha256": "c73b78a0b70ef48bb90c088adc5109b5e0e7c2453ae21c84a1b187b8de93b00d"
+        },
+        {
+          "file": "26/scene-scrub.png",
+          "size": 133602,
+          "sha256": "8d84efffab9f75c83f3cb7a6503861eb354b33c3ddd928d1c805620a717d143f"
+        },
+        {
+          "file": "26/scene-signal.png",
+          "size": 108650,
+          "sha256": "17c353a1a7dffc8b3043182ff85a55f117a5a2583bedfcb163929bf0926fb364"
+        },
+        {
+          "file": "35/scene-accessible.png",
+          "size": 56686,
+          "sha256": "b6fccb1b0d3b93203b77c1ad2528df270d0f8ae9814d91a5bbb03954968ee2f8"
+        },
+        {
+          "file": "35/scene-pass.png",
+          "size": 268721,
+          "sha256": "b37622c846e585fc4c7ba11292b9f81c12611d4c78ee0ffe6f56d01295fb01f4"
+        },
+        {
+          "file": "35/scene-rules.png",
+          "size": 270010,
+          "sha256": "890173de22b569959f7b099759c2a02dcb3d0221b85005d2a8af7b6d107fe017"
+        },
+        {
+          "file": "35/scene-scrub.png",
+          "size": 55147,
+          "sha256": "f3201ec7bec7ee74af6543e7fa96f617527ae1da496d69023cc7798653c0304b"
+        },
+        {
+          "file": "35/scene-signal.png",
+          "size": 155967,
+          "sha256": "f4c2847d1a818e886a3414104960846672d713b8ff8a1a2b631b884ba5944160"
+        },
+        {
+          "file": "source.txt",
+          "size": 52,
+          "sha256": "aa46729a6194cc788a445cc62d24f3023aeec86f7ef7c3b46740265762c26b51"
+        }
+      ]
+    },
+    {
+      "run": 52476759227,
+      "source": "5389797984f82a76c006c3077c954c5ced95a66b",
+      "bytes": 1400222,
+      "sha256": "d67fad15dc49525787a7b732342aefb2eae9e0db69b9910c7fbcb5e6f563cd04",
+      "blob": "214d6e347e22fc9411e886ee5324db3e37b75ca1",
+      "entries": 9,
+      "path": "qualification/15/scenes/52476759227.zip",
+      "workflow_sha": "92a097b6edeface3bedf0b886885e6097233b567",
+      "job": 162341271232,
+      "conclusion": "success",
+      "sealed_artifact": 18124834617,
+      "sealed_api_digest": "sha256:f013a331195afe802c77053c1e3e1a3173f659ea1564b6ea74a6f53776ea6784",
+      "files": [
+        {
+          "file": "26/scene-choice.png",
+          "size": 74899,
+          "sha256": "ba5f543227e380e88697064ce710bd49d7eb4d9b43ca1fec2b518443a1261ba0"
+        },
+        {
+          "file": "26/scene-cover.png",
+          "size": 469159,
+          "sha256": "fb8103d05f01de28f5bdb9f28ce1eb23ee7f88fb58826374fc09a35b92e4804d"
+        },
+        {
+          "file": "26/scene-invalid.png",
+          "size": 91133,
+          "sha256": "1264b6abc3d4089421603f0f906ecaf0a6555e32abf29585cfcfd738b8fafdaf"
+        },
+        {
+          "file": "26/scene-variants.png",
+          "size": 75294,
+          "sha256": "62596db732888f57d426758b8a68ee67c99f387709c290dba40d5159fd1f5b0a"
+        },
+        {
+          "file": "35/scene-choice.png",
+          "size": 80644,
+          "sha256": "d48b1b124a22540279f4e3761c6f36e686ef10db2e1d4e255e8ea3079058bd5d"
+        },
+        {
+          "file": "35/scene-cover.png",
+          "size": 479649,
+          "sha256": "f9327d52c66bfa3b1728a5160c1dec34a4104d33104090effb5ba65c6c7d2055"
+        },
+        {
+          "file": "35/scene-invalid.png",
+          "size": 91043,
+          "sha256": "b039521e1673655e3de8a25059aef55db0fd2f73c92cc32b1e616125bc2cb554"
+        },
+        {
+          "file": "35/scene-variants.png",
+          "size": 79580,
+          "sha256": "1530bbe7e32e3f5322e948e9745b3572247d653df3c5d36eb9052f2f43c4a23f"
+        },
+        {
+          "file": "source.txt",
+          "size": 52,
+          "sha256": "8b06ac52b8d0b39e0878f32b703d61982404f9e476f016fe85101b2d669b5936"
+        }
+      ]
+    },
+    {
+      "run": 52477875940,
+      "source": "1355952fb4067ef821348b4ddd99019330f0b594",
+      "bytes": 389767,
+      "sha256": "918ee81bbec31441530d37c7780df4a7846b6e01558dddc8f5e24926518b1b2f",
+      "blob": "2814214a597bf280456de18a335a6d50605e0fd4",
+      "entries": 7,
+      "path": "qualification/15/scenes/52477875940.zip",
+      "workflow_sha": "111c7ac80d9478f1839e7183418a9e6398b06750",
+      "job": 162344950607,
+      "conclusion": "success",
+      "sealed_artifact": 18127232331,
+      "sealed_api_digest": "sha256:24fd3c7192bc50fc8a4f038a7817e0fd3b13d027a1270e32ec401033bae1effd",
+      "files": [
+        {
+          "file": "26/scene-accessible.png",
+          "size": 134611,
+          "sha256": "84cb1517bbb224c550897015fcee684b64e33584c78b56a4632286eb8d79bfe1"
+        },
+        {
+          "file": "26/scene-empty.png",
+          "size": 23963,
+          "sha256": "22ed6c980745cf510c108a7a006559b9e7ac40c5e0b6d89760ffd6609990c232"
+        },
+        {
+          "file": "26/scene-scrub.png",
+          "size": 132924,
+          "sha256": "588438c7fee0eaa48392da98c3f2c52c9347534359b831714b62847a3f503cbb"
+        },
+        {
+          "file": "35/scene-accessible.png",
+          "size": 55391,
+          "sha256": "480647c0a72ef1ae6d6d7bbd769593e34f2254b00057707c1316b79b9baef207"
+        },
+        {
+          "file": "35/scene-empty.png",
+          "size": 24892,
+          "sha256": "f69f39b3808662557573655d486cf6802e7db53a5099b5e205f6042455f05b4f"
+        },
+        {
+          "file": "35/scene-scrub.png",
+          "size": 53873,
+          "sha256": "6ad9a55b01bc9cb5c1b7b610da58f0ae436ce34a9539527ce3cde96be21e08ed"
+        },
+        {
+          "file": "source.txt",
+          "size": 52,
+          "sha256": "e8c335102fc4656967aed57113e14baf2abd54193cfde08780f53e36029dac68"
+        }
+      ]
+    }
+  ]
+}
