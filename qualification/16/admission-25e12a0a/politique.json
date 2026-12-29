@@ -1,0 +1,2460 @@
+{
+  "scope": "GrillaD Android",
+  "proposal_only": true,
+  "may_sign": false,
+  "may_update_ref": false,
+  "origin": {
+    "repo": "audreymendomo23-netizen/FAMILLE-NAXA",
+    "id": 1457255045,
+    "owner": 337470304,
+    "visibility": "public"
+  },
+  "branch": "qa/grillad-16-ecarts-20261229",
+  "commit": "25e12a0a0187132b30def4e8745beb0572f67b6a",
+  "tree": "ec69b5c8dbb5b7ed36d3f0e22a0e17ad9397b790",
+  "parent": "490f45fd00d6ba225c9f35f5aa893ef4a428247c",
+  "historic_branch": "work/grillad-foundation-20261127",
+  "historic_head": "cb85d9435aa19f8c6deaa187a69218d04396d390",
+  "compare": [
+    214,
+    0,
+    "ahead"
+  ],
+  "current_private_origin": false,
+  "current_ancestor_of_foundation": false,
+  "approved_receiver": null,
+  "owner_decision": null,
+  "android_input_blobs": {
+    "apps/android/grillad/build.gradle.kts": "e054e054f98c838858dbcec2a066686afcc801d1",
+    "apps/android/grillad/src/debug/AndroidManifest.xml": "b4b80433c39bbe03189da38c1c9267f9717e2d8f",
+    "apps/android/grillad/src/debug/res/xml/grillad_debug_network.xml": "0bda91aadbccbf371592be07cef81c7955ebc1b0",
+    "apps/android/grillad/src/main/AndroidManifest.xml": "184a1359c4baf0bf102e2bb168017b87d7ba8293",
+    "apps/android/grillad/src/main/assets/licenses/grillad-menu-photo-credits.json": "1827622602c20b5e8e12ddbf5d45a1cd12c9beab",
+    "apps/android/grillad/src/main/assets/licenses/inter_OFL.txt": "21f6aff961064c2e429f570995e446bcdd555422",
+    "apps/android/grillad/src/main/assets/licenses/jakarta_OFL.txt": "ea69b0ca12a02556c436680ea0a159efb7a748fa",
+    "apps/android/grillad/src/main/assets/licenses/manrope-OFL.txt": "e271172a9ed0cddc895aabb6509f1c7d880b492d",
+    "apps/android/grillad/src/main/assets/licenses/material_symbols_APACHE.txt": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+    "apps/android/grillad/src/main/assets/licenses/material_symbols_SOURCE.txt": "a154fd92140d266e34a943c5042474b020899bbd",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedApi.kt": "b57fd3b83dc0e8f99e7b461a46c14d49e3fc0cac",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedGrillad.kt": "27003e8471da0c11fef16079313b894d4b38c08a",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladActivationSetup.kt": "34d7bd02a158e90a4f7f2db5c54814ea8e72d7a1",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladActivityTrend.kt": "265ac7258db101f4c33df6dd4abcd2161dc02dcc",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladAdvisorQuestion.kt": "e7c1ba857317255d9ce1e2a50d76f6243dd41bcc",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladAtelierWorkspace.kt": "e35bb6a546b50fad79332cdc826c392e719efe5e",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladAttendance.kt": "82c25b4adb448e7cbc96e136a2eb08a500b1655d",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladAttendancePolicy.kt": "4cf9af85587c233081109be985bda037a0680227",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladAuthPhoto.kt": "1f3f575090361bb9357ee85ba3066d9c98bacc4e",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupCenter.kt": "889718016bdb316dc0657506255b816ea823458a",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupSchedule.kt": "9e29f46c2d62ef330643d5bdacfff3638602456a",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBrandMark.kt": "eba98d572288c9ee77c2d2514ceb3a1d1825f88d",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCancelledCommission.kt": "437c2ba690aba6ed99a33d0cc972bfd608de3b15",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCashRecount.kt": "6f5655bb30ce775272c8255048db73831f9a261b",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCentralRequests.kt": "67fa8c014f1d79fd1371d9bb50bbc879de1800f4",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladClassicMenu.kt": "e56a0c3ca3106570fcf6679979fa0b7410b757fe",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCommerceScreens.kt": "30eebfcc89f612d84c88f5f89b770798cb6110be",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCommercialExtensions.kt": "81ad65518e0d434096149c6e6eb8fd9b4b5d7fe1",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCommissionReview.kt": "5739078e40111bc0f5c4ae425cd9f189922f967b",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladConnectDashboard.kt": "19543bde915cdd30a3f59459b2c0ac99665bbdcb",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladConnectDeadlineEditor.kt": "73c3ab64294a57c56619f0144f907452bd69feef",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladConnectPreparation.kt": "23e0ef4d17e27e79d9b8b58661a4ef45962b1ad1",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladConnectSettings.kt": "23365ef2dbc035fd85ac61524a37058de2fb8049",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCopy.kt": "f6e7248f121bf5acfb89d84a99434fdf9526d49f",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladCostComposition.kt": "aa8ab7f000f6674fa7bf7caed0605b455f1ca688",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDataVisuals.kt": "23776efcd5954438a42df225f746799c051ac04d",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDesignSystem.kt": "1d71c787fc181ceee1318b31775bd560c304a4b5",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDeviceGate.kt": "f95b57ed87b481ff3ee3039d9f3b523b6b4b9b85",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDimensionTargets.kt": "e041df6a385750ee254d2191e4467caa3ad04acf",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDirectBasket.kt": "29fe7b9f10ebe38801d802e324bd13b627174763",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDomain.kt": "2a5f7fc75419bdcb0dd8d0d4ef020fbb65d71b09",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDraftCodec.kt": "48604f6bb22860f13569798e7254c6b3e123094c",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladDraftStore.kt": "855f731b40a4e20d9aa0e6207f4d7953a5b4df1a",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladEntrepreneurMath.kt": "b6d07513f4dcb7932b2c3281aa4681127da6f61e",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladEntrepreneurPanel.kt": "e9ee92b4d7ce3762201de658b1375fe57bd29deb",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladFfA.kt": "f8a5b90c50982d29845dfc3c4432fa0797b633cb",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladFfB.kt": "c1bf6f561cad66dfe95ce2716812f1e01933e6f1",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladFfC.kt": "fd8d4749574705263b44de2fa2adedf635155deb",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladFfD.kt": "806926a41418bad383f7e292bffb11eaa0954129",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladFinancialPolicyEditor.kt": "4d46705642829ec50444764168a1466a4e66aa11",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladForecastHero.kt": "84ca8a54b68782e240312f882d69f1cc7da02197",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladFutureHours.kt": "a5f5ce24d4018ef1a56cff41204d3bdd84296d30",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladGarnishEditor.kt": "d011df7c4fdf1fa4e79bd3f814419b080f0e1966",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladIdentityV2Candidate.kt": "201bbccc53cca443e9036f52ee6a34a78e6b5af8",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLedger.kt": "26e35680baaa0e1401f1e1a2f169bdc71e150964",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLiquidAccess.kt": "195275ffc9442ff675573a68800d3abd665dbad8",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocalAccessPin.kt": "76182c0fb4bf9e7e5b564d06698465e057d76f55",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLocale.kt": "6179faa0a0feb5df4b3df6d79595b431d2800d77",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladMenuPhoto.kt": "aa7379e92d92e25d10bab9c143ff00ee95bfff55",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladMissingArrivals.kt": "68dd6bcf96ab03c8032dcd50a4c52a07216a6303",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladMotion.kt": "aef66c929f620ca39c4090c387c53c8cbed0d64f",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNativeSupportCall.kt": "7cbba207a203952e0dda3944a88810249dbb775e",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNativeWhepPlayer.kt": "9cdbaffd22decdaeb2c4ff4b19cc5d535ecda838",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNavigation.kt": "f6f93d2b79d3ec7b689500bb440fd22fc51bf408",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladNightGuide.kt": "d7f1e47da07bd83e7b05f77eba6f3f793305e1a9",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladOfflineBatch.kt": "328f686da7bbf81630a11de73b6c77098ab532ff",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladOperationalMotion.kt": "bc179f2ad621fce75348fde9dec02e400d7609d8",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladOperationalPresentation.kt": "24b536bba56b293c4df4ac320113fc99ab923d5b",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladOrderGuard.kt": "158587878fd0b7f176011962be85b953f5049513",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladOrganizationMode.kt": "8052c9f89f42de2fcb2d10d74b1643adc0d65ec7",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPalette.kt": "c034343b00ab4a71942799f2c3f164b031236cb3",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPaymentQuote.kt": "e0d5b5d77f1595fc181c99328d3965d45deb4db2",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPdfExport.kt": "f75f2dbfb09c7c50cd4e4ac579996d52fc6e84ae",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPersonalProfile.kt": "fc555876a1962e440949dbc2c979bb1781575746",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPinGate.kt": "1f810f036c51ed5444b4d5c887e8890c1a446ead",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladProductDetail.kt": "d696a02f18a1c6822397a66b64adb2d941bfd880",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladProjectionService.kt": "468cd638b95fb9f26a25a6d5bf99d653362b4ca3",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPurchases.kt": "b7c07a01a584ace4b5798297abc693ab8109ea44",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPush.kt": "47905e6d5f1b653ee06ad0f721c9c91b19a1b7bc",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReceipt.kt": "67e7df3166e7168884e5a7c6d0faecc12da07aa8",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReferral.kt": "d01fd8200451f0dc6c2d85fca6033163d7a5ae4c",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReferralCode.kt": "811310d94c565ca5b2c599816b5aba3f5b7897ad",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReportExport.kt": "2f46f06d3892a04b5ccc73507f4ec151aa2b0fcb",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReportFilters.kt": "0e6b8b20fc97a2496ef43b5d918b91a54e315a6f",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladReportProvider.kt": "bafd35b0b6ab00fde52c55efcba640f85758daf2",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladRestore.kt": "fec608b7df97a4c640d42e1fb6b06b2d1ec78085",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSecondaryPresentation.kt": "2755ac01e82905f0150ebe891f91c31d6c1b4eb3",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSecurityCenter.kt": "0946ccb96636a8ebc9b35169eb4875a2d2b82fa0",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSessionVault.kt": "4632c1ca68817e8f055725f498660b128bfd129f",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSkeleton.kt": "c2af4bbc68ca342ade0946486e2dea7ce676d3ee",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladStatePresentation.kt": "46a9f75ed7b26cb5ed426bf3c517d085e8c4f716",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSupportCenter.kt": "0dfe21cc7cde69e55b2fefffe4646862af6054fa",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSupportThread.kt": "b282dc74bc5d33bbb1fd41e8b470ec186478026f",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTenderChoice.kt": "ddd55ff3d4c6ee0b900353d0f14013ed1278d547",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTerms.kt": "de182ca5a1b781017ee65292124b63fe2c7fd810",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTermsRecord.kt": "ab8d71cb66d12ed967d0514de4a595aab452cc82",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTheme.kt": "d4cd37575e5899f8010237601e32d6bbfa1bf50e",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladTypography.kt": "87ee4a245d09f4b844c80a83518fdb727ade320d",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladUncertainJournal.kt": "4677c72f79a0fa7d2e541bfe85ccb34069874ac6",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladVariantEditor.kt": "b367c509c0f805f306d92f9bc683cf8807c12441",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladXlsxExport.kt": "363f6d528d0c30bb2d01acdf30f9d77365273222",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/MainActivity.kt": "774c354f6f0e9ee38890d8db0b3f986f4c3a36c5",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/OfflineCatalogPolicy.kt": "c8550ce409f1b0913d1910d2e38777278cb401f5",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/OfflineQueue.kt": "69fbcdf09c8eeb446bf3df10911b7a9d6ab465db",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_atelier_service.jpg": "fa90c0bdf7ad5801921c2024b0fd87db2e690911",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_auth_braise.jpg": "4bcc44588840f63ab62be10c7d42c1ba5d6e6b60",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_menu_chicken.webp": "fb72be21dfb0c33bd0cbb7b9384ece03670412fe",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_menu_chicken_skewers.webp": "54feff7c68c6e6353323addcfb6aff86f0c7d61d",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_menu_fish.webp": "38332433d194195dca9f8668f3f5ea3d71e06a6b",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_menu_grilled_pork.webp": "e7a3587825aec2af50160f58c5a35033195a4c64",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_menu_omelette.webp": "f16740107ed477007abe5dcdcd0f5df78c183c65",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_menu_pork_ribs.webp": "d5be1f1de7d42c1c780c9f7f56a4f83cae79a730",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_menu_soya.webp": "f2bc0abdc70fa92991cbf630612d7c634e87823c",
+    "apps/android/grillad/src/main/res/drawable/grillad_brand_icon.xml": "55ec0935d4acd2238b32bc5dc725792a1fae5ad7",
+    "apps/android/grillad/src/main/res/drawable/grillad_placeholder.xml": "62128c4c97471a546e126aebdcd21e9c707cfddd",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_backup.xml": "0c17df4790a7c4992f424fa6eecc25405cd3361c",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_credit_card.xml": "1e150a3f3e1acb44e0d5fdecc7ce2bfc02e09b51",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_group.xml": "17fe441d6ec0a711cf5240b4d6b406af9aa99ed8",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_home.xml": "38dfaa0b96de7d736b3d714c526e217b6fbbacce",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_info.xml": "d5ae8d81e5d2da04bb493b9cf431022661e7fb4b",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_link.xml": "7b06df7ed905fe6e7800e42b5f4c928a08ff3750",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_menu.xml": "2a4d07c5b70fb246d93a1db5852f469cbcced059",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_monitoring.xml": "3468860ba6d90695f4fa08b7128439cd962031f0",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_more_vert.xml": "a5e7a857105a30a955a64e8675a7565626780ab3",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_notifications.xml": "9fbd95a86e6368ade8aa68d565bddcace2787f00",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_person.xml": "747453878494839a71eca1eb84874a0d65a273db",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_person_add.xml": "7557cac14ef25c95af20ebb574b2c59e35eedf5b",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_schedule.xml": "742d43c6b787c356f6c6b11ad490b076c6994c2b",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_settings.xml": "1db420efa45836f95ef3d2eae97f8f59340f000a",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_shopping_cart.xml": "027763bb7888f21381db564fe027e194cd19c8fa",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_skillet.xml": "2565de79d5371823cdafc00f274705f82369ef7c",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_storefront.xml": "768533e493988ddb6ed921f8d8f29ee2149fe62d",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_support_agent.xml": "f9f61ccbe54ff2f3c0ad22898ac310cdd87b50eb",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_verified_user.xml": "401d285e46d6e9ffb67a1607a02065f959174e6a",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_videocam.xml": "386ce1b1f473b4d4d6ba7b7a5b7e604808827581",
+    "apps/android/grillad/src/main/res/drawable/grillad_symbol_warning.xml": "cd6332ed156d6679564be3279d6ca9922e78f42a",
+    "apps/android/grillad/src/main/res/font/grillad_inter.ttf": "047c92f6e2212473dc436020afed689527076d44",
+    "apps/android/grillad/src/main/res/font/grillad_jakarta.ttf": "0cb13a998ed525ba226d911b10d6c4c4f923a961",
+    "apps/android/grillad/src/main/res/font/grillad_manrope.ttf": "75274da58537d6123b14f2cd0c355ad4681fc2b3",
+    "apps/android/grillad/src/main/res/xml/grillad_report_paths.xml": "88da1a563cf69952a3a4b38b895502276f349261",
+    "apps/android/grillad/src/nav3/java/cm/naxa/grillad/GrilladPageHost.kt": "993ee97fa3d08782149470f1f6a1d2e0ea135c0b",
+    "apps/android/grillad/src/qualification/AndroidManifest.xml": "efd8ff5eba12f1a734d89ac14f1a428e02b0ba50",
+    "apps/android/grillad-navigation3/build.gradle.kts": "ec7f4bf517a058fbe4fe19145b81ca58d1b24ce3",
+    "apps/android/grillad-navigation3/gradle.properties": "2430f7ad2eea8cb2f5f18dc918246e09626d8687",
+    "apps/android/grillad-navigation3/settings.gradle.kts": "4ce51eac8f3598d33193e7a159ae10ba32012d47",
+    "packages/core-android/build.gradle.kts": "766ad50b1da1b4284dfa98a4780aa8e0a3ad7652",
+    "packages/core-android/src/main/AndroidManifest.xml": "abe5f8c5e09df637512db5a9c5c2c94599a701e0",
+    "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingScheduler.kt": "b2aabc5ff12e49abb4e0b8a0477d1424c255a5c9",
+    "packages/core-android/src/main/java/cm/naxa/core/notifications/BriefingWorker.kt": "6ba190ad9a3ecb28395fc1ac50720e36deacf91e",
+    "packages/core-android/src/main/java/cm/naxa/core/notifications/NotificationChannels.kt": "db3bf1d6592d3b91b28014a85a4319d844519f1f",
+    "packages/core-android/src/main/java/cm/naxa/core/security/BiometricGate.kt": "8c04e42911b9f026b84afe5511aa37daf6c187a1",
+    "packages/core-android/src/main/java/cm/naxa/core/security/LocalAppLock.kt": "3c9c61874a84f46fb4c67ee6cc47aad01e05b5bf",
+    "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladRetentionTest.kt": "ab2cc05858a114d6f32892e142d0e996b3ea2632",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladRetention.kt": "91843916695e8e04150cb8a991d2eb59656d9ee0",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladRetentionQr.kt": "0e6dc2fe814d17b9d3ffb85c7517d5f8c63d56a7",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSaleComposition.kt": "1688b8cba10cc73abc7f18f5fb1446aaf2e1a2da",
+    "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladSymbolRenderingTest.kt": "2fc8b25c8486311c5c4128e5446a225dbbbcd6c9",
+    "apps/android/grillad/src/androidTest/AndroidManifest.xml": "1e120ea9577bcf370de7e67e63a53224e5a049d4",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_start_family.webp": "a54e2b7c8cd85098c8a33ac305d950849d1b249a",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_start_jour.webp": "42ef7bc07231a4d9041b5ad9f511687993f6f239",
+    "apps/android/grillad/src/main/res/drawable-nodpi/grillad_start_nuit.webp": "a841a0b7fc6501a376bbdf2f5992764a70f55966",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladServiceTicket.kt": "d6a763099c84d374ac1bfc295dd20de04748728b",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladLoyaltyDesign.kt": "970fe5c5f32d7a0239f6680138e4d938a8c4eb72",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladFamilyLaunch.kt": "43935852ce038cd49d06035346be8cd8ec7d540f",
+    "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladStartTest.kt": "e7049d651269b1633c386b435e1a0d2d1f5e0945",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladArA.kt": "3954bfe2f42957476f59bec222d5e24875cd340d",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladArB.kt": "3d9fcc51496b5e7792d5d7ef3059f48baeb8a6e1",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladArC.kt": "4bc8e4e0a493ab14dd5cea23b0744d086fa3fa39",
+    "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladAccessLayoutTest.kt": "c8c4f852d54926505f1b7180f62a1379c7b61a64",
+    "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladDelta16Test.kt": "0c177eac6a55402e0e406ba2b90ebee735fb79cc",
+    "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/GrilladPermissionOperationsTest.kt": "20273732161d2166c3479bb552e38fb1720d3d3d"
+  },
+  "workflows": {
+    ".github/workflows/grillad-android-connected.yml": {
+      "blob": "c477af18f109404d67a2684fb28d2245b2f2492e",
+      "sha256": "0c30e7d9d251ec63dd2b7983da09c763f7df0eaae846f00186217a7cb78ae623"
+    },
+    ".github/workflows/grillad-android-device.yml": {
+      "blob": "3fc5afd96a463e781425bb677f12221463219a62",
+      "sha256": "85bef85fe100f8ebdf264fd77356f50e21b98a90cabfe2400946c0b69939fb18"
+    },
+    ".github/workflows/grillad-android-navigation3.yml": {
+      "blob": "829226955d91e394bfe980f0c2b6b3b312b979c8",
+      "sha256": "1e1c64bf14784921d3ac7fdfcf5caa29c24e087267a02b8ac1d3dafd33f19c19"
+    },
+    ".github/workflows/grillad-firebase.yml": {
+      "blob": "5e5715c03ce0972846172ce966b896c059820078",
+      "sha256": "777484f20060f201736981800e269038e8f98dea94272c83232d136f0d34b12e"
+    },
+    ".github/workflows/grillad-foundation.yml": {
+      "blob": "3cd5150b1fbeb8b315c98eaf33ac25a1b9c726f9",
+      "sha256": "afe5b90b025ad7f102d71ef095657345754ed509f0ebf327f441e35c995bbe55"
+    },
+    ".github/workflows/grillad-local-real.yml": {
+      "blob": "8bade235d61c37d1193522bd1c330aad53213de6",
+      "sha256": "71e9456e83f722627554af2b134a903bbdb918048564c5a59d4f9308d200d69c"
+    },
+    ".github/workflows/grillad-naxa-replay.yml": {
+      "blob": "c62755c88d8ccba17a25d98bd2e495c48e74f69f",
+      "sha256": "f1a53c1bf386faa946ecbc7dfec77352a8e5c738d478ed18fd920d7b717296f1"
+    },
+    ".github/workflows/grillad-commercial-release.yml": {
+      "blob": "de7a4eff2a25bb32c6ad4d34a3454d701028be0a",
+      "sha256": "20171da26a7252ba140795ad8e7c27d77f356a1efae1d2c6c38327f5f9c3bd0d"
+    }
+  },
+  "guards": {
+    "apps/android/grillad/build.gradle.kts": "e054e054f98c838858dbcec2a066686afcc801d1",
+    "scripts/grillad/android-connected-recipe.sh": "14d4b52c337e647c8a446906f8c7ce6658e19e9d",
+    "scripts/grillad/android-device-smoke.sh": "3a104f92db374d2246a1131268aab3dcd511538b",
+    "scripts/grillad/android-distribution-smoke.sh": "1ff1bd4fd766d6f90321d2c7e4047916237ac040",
+    "scripts/grillad/cloudflare-pages-build.mjs": "ac6f09a09310e15302bb5c7b1c5aa3b1e6877cf7",
+    "scripts/grillad/firebase-gradle-ci.sh": "b7d4124967c6c5e9e46647446a1ac49d76bb74a5",
+    "scripts/grillad/gradle-ci.sh": "1d204200937ef15db4659bec8538c967fd157c9f",
+    "scripts/grillad/local-real-setup.sh": "b298e95a46b96ac7e1998416f48d767cbb9df611"
+  },
+  "required": [
+    {
+      "suite": 1,
+      "path": ".github/workflows/grillad-foundation.yml",
+      "blob": "3cd5150b1fbeb8b315c98eaf33ac25a1b9c726f9",
+      "sha256": "afe5b90b025ad7f102d71ef095657345754ed509f0ebf327f441e35c995bbe55",
+      "admitted_run": null
+    },
+    {
+      "suite": 2,
+      "path": ".github/workflows/grillad-android-connected.yml",
+      "blob": "c477af18f109404d67a2684fb28d2245b2f2492e",
+      "sha256": "0c30e7d9d251ec63dd2b7983da09c763f7df0eaae846f00186217a7cb78ae623",
+      "admitted_run": null
+    },
+    {
+      "suite": 3,
+      "path": ".github/workflows/grillad-android-navigation3.yml",
+      "blob": "829226955d91e394bfe980f0c2b6b3b312b979c8",
+      "sha256": "1e1c64bf14784921d3ac7fdfcf5caa29c24e087267a02b8ac1d3dafd33f19c19",
+      "admitted_run": null
+    },
+    {
+      "suite": 4,
+      "path": ".github/workflows/grillad-android-device.yml",
+      "blob": "3fc5afd96a463e781425bb677f12221463219a62",
+      "sha256": "85bef85fe100f8ebdf264fd77356f50e21b98a90cabfe2400946c0b69939fb18",
+      "admitted_run": null
+    },
+    {
+      "suite": 5,
+      "path": ".github/workflows/grillad-firebase.yml",
+      "blob": "5e5715c03ce0972846172ce966b896c059820078",
+      "sha256": "777484f20060f201736981800e269038e8f98dea94272c83232d136f0d34b12e",
+      "admitted_run": null
+    },
+    {
+      "suite": 6,
+      "path": ".github/workflows/grillad-local-real.yml",
+      "blob": "8bade235d61c37d1193522bd1c330aad53213de6",
+      "sha256": "71e9456e83f722627554af2b134a903bbdb918048564c5a59d4f9308d200d69c",
+      "admitted_run": null
+    },
+    {
+      "suite": 7,
+      "path": ".github/workflows/grillad-naxa-replay.yml",
+      "blob": "c62755c88d8ccba17a25d98bd2e495c48e74f69f",
+      "sha256": "f1a53c1bf386faa946ecbc7dfec77352a8e5c738d478ed18fd920d7b717296f1",
+      "admitted_run": null
+    }
+  ],
+  "jobs": [
+    {
+      "n": 1,
+      "suite": 1,
+      "key": "identity-v2-isolated-sql",
+      "display": "identity-v2-isolated-sql",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+          "success"
+        ],
+        [
+          2,
+          "3a2429dca5b47c991880899814c84fc69c76c054298438a58dd2f2cb538217b8",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 2,
+      "suite": 1,
+      "key": "infrastructure",
+      "display": "infrastructure",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5532e5bbda159b73b816c5ae62f913165400f943cc1d07af15a0b452bcfc9510",
+          "success"
+        ],
+        [
+          4,
+          "9f0739ce73d4762ed9d7a6b01789b257002c135b378121cb8002597994047162",
+          "success"
+        ],
+        [
+          5,
+          "b5ba07b695782e625a52f4420513cf5aaeeb2af4260cce9c95cf2fe883de577e",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 3,
+      "suite": 1,
+      "key": "web/unit-build",
+      "display": "web (unit-build)",
+      "matrix": {
+        "suite": "unit-build"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          4,
+          "f6ea3efef6f9419c4631af0506adca9b512838c78eb1326307e442bacdb48a3b",
+          "success"
+        ],
+        [
+          5,
+          "794f82198f98ff6b821ac89720f3e4c6c375780d25b6b76142087b4a6ede0294",
+          "success"
+        ],
+        [
+          6,
+          "43264728c8c2440b7b6e649d64ffe33fcc247b3585759e612a1d874b15c50f7f",
+          "success"
+        ],
+        [
+          7,
+          "02b39e8daba3b634f7360c03c8d287a757f817bcd22901e659b5bfa775c88a75",
+          "skipped"
+        ],
+        [
+          8,
+          "51b5a914c8612a0b253565633ae86865168f981074d2bd2d719a148323ef2708",
+          "skipped"
+        ],
+        [
+          9,
+          "ec10abd1f9c86f6edf208f6ac3e584d70452d53a0cf4a8d1e3a4c5d3879dedd0",
+          "skipped"
+        ],
+        [
+          10,
+          "5f9594a6dc0e352a8348cb89cfe1b658081ff7fce4c7e42943679ecc3dc4cc84",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 4,
+      "suite": 1,
+      "key": "web/demo",
+      "display": "web (demo)",
+      "matrix": {
+        "suite": "demo"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          4,
+          "f6ea3efef6f9419c4631af0506adca9b512838c78eb1326307e442bacdb48a3b",
+          "skipped"
+        ],
+        [
+          5,
+          "794f82198f98ff6b821ac89720f3e4c6c375780d25b6b76142087b4a6ede0294",
+          "success"
+        ],
+        [
+          6,
+          "43264728c8c2440b7b6e649d64ffe33fcc247b3585759e612a1d874b15c50f7f",
+          "skipped"
+        ],
+        [
+          7,
+          "02b39e8daba3b634f7360c03c8d287a757f817bcd22901e659b5bfa775c88a75",
+          "success"
+        ],
+        [
+          8,
+          "51b5a914c8612a0b253565633ae86865168f981074d2bd2d719a148323ef2708",
+          "success"
+        ],
+        [
+          9,
+          "ec10abd1f9c86f6edf208f6ac3e584d70452d53a0cf4a8d1e3a4c5d3879dedd0",
+          "skipped"
+        ],
+        [
+          10,
+          "5f9594a6dc0e352a8348cb89cfe1b658081ff7fce4c7e42943679ecc3dc4cc84",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 5,
+      "suite": 1,
+      "key": "web/connected",
+      "display": "web (connected)",
+      "matrix": {
+        "suite": "connected"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          4,
+          "f6ea3efef6f9419c4631af0506adca9b512838c78eb1326307e442bacdb48a3b",
+          "skipped"
+        ],
+        [
+          5,
+          "794f82198f98ff6b821ac89720f3e4c6c375780d25b6b76142087b4a6ede0294",
+          "skipped"
+        ],
+        [
+          6,
+          "43264728c8c2440b7b6e649d64ffe33fcc247b3585759e612a1d874b15c50f7f",
+          "skipped"
+        ],
+        [
+          7,
+          "02b39e8daba3b634f7360c03c8d287a757f817bcd22901e659b5bfa775c88a75",
+          "success"
+        ],
+        [
+          8,
+          "51b5a914c8612a0b253565633ae86865168f981074d2bd2d719a148323ef2708",
+          "skipped"
+        ],
+        [
+          9,
+          "ec10abd1f9c86f6edf208f6ac3e584d70452d53a0cf4a8d1e3a4c5d3879dedd0",
+          "success"
+        ],
+        [
+          10,
+          "5f9594a6dc0e352a8348cb89cfe1b658081ff7fce4c7e42943679ecc3dc4cc84",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 6,
+      "suite": 1,
+      "key": "web/business-connected",
+      "display": "web (business-connected)",
+      "matrix": {
+        "suite": "business-connected"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          4,
+          "f6ea3efef6f9419c4631af0506adca9b512838c78eb1326307e442bacdb48a3b",
+          "skipped"
+        ],
+        [
+          5,
+          "794f82198f98ff6b821ac89720f3e4c6c375780d25b6b76142087b4a6ede0294",
+          "skipped"
+        ],
+        [
+          6,
+          "43264728c8c2440b7b6e649d64ffe33fcc247b3585759e612a1d874b15c50f7f",
+          "skipped"
+        ],
+        [
+          7,
+          "02b39e8daba3b634f7360c03c8d287a757f817bcd22901e659b5bfa775c88a75",
+          "success"
+        ],
+        [
+          8,
+          "51b5a914c8612a0b253565633ae86865168f981074d2bd2d719a148323ef2708",
+          "skipped"
+        ],
+        [
+          9,
+          "ec10abd1f9c86f6edf208f6ac3e584d70452d53a0cf4a8d1e3a4c5d3879dedd0",
+          "success"
+        ],
+        [
+          10,
+          "5f9594a6dc0e352a8348cb89cfe1b658081ff7fce4c7e42943679ecc3dc4cc84",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 7,
+      "suite": 1,
+      "key": "android",
+      "display": "android",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "488080ec84b1033b1590593c0d90826e7e7dc138571598af804b531b7aabe919",
+          "success"
+        ],
+        [
+          3,
+          "35fc044e51187431650f6b8dd7dc34f0afd2926a2ad22e32b507c5dc1911d14e",
+          "success"
+        ],
+        [
+          4,
+          "39fa331b8d29b94088ee3352fab3797387d6db5fb737dd3bbdb590e6132a09ba",
+          "success"
+        ],
+        [
+          5,
+          "9689c1a633095103cf06e815da4d89eb32ed2bb9f32136dca5454c275404a946",
+          "success"
+        ],
+        [
+          6,
+          "fb42c305dc25bd33b0bd08418569a9d046f267844ba0b17eb76a8b019b85a586",
+          "success"
+        ],
+        [
+          7,
+          "c9cc98e53e4c74ec509b0b424e215a563fb438c9a264a638bd8c28427a1c83ad",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 8,
+      "suite": 1,
+      "key": "server/business",
+      "display": "server (business)",
+      "matrix": {
+        "suite": "business"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+          "success"
+        ],
+        [
+          2,
+          "8f251e6f1245d39be4f3bb8eaaf469df6ed0c99ae290f38326dc21e4ab7a8580",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 9,
+      "suite": 1,
+      "key": "server/attendance",
+      "display": "server (attendance)",
+      "matrix": {
+        "suite": "attendance"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+          "success"
+        ],
+        [
+          2,
+          "8f251e6f1245d39be4f3bb8eaaf469df6ed0c99ae290f38326dc21e4ab7a8580",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 10,
+      "suite": 1,
+      "key": "server/lifecycle",
+      "display": "server (lifecycle)",
+      "matrix": {
+        "suite": "lifecycle"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+          "success"
+        ],
+        [
+          2,
+          "8f251e6f1245d39be4f3bb8eaaf469df6ed0c99ae290f38326dc21e4ab7a8580",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 11,
+      "suite": 1,
+      "key": "server/backup",
+      "display": "server (backup)",
+      "matrix": {
+        "suite": "backup"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+          "success"
+        ],
+        [
+          2,
+          "8f251e6f1245d39be4f3bb8eaaf469df6ed0c99ae290f38326dc21e4ab7a8580",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 12,
+      "suite": 1,
+      "key": "server/product-race",
+      "display": "server (product-race)",
+      "matrix": {
+        "suite": "product-race"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+          "success"
+        ],
+        [
+          2,
+          "8f251e6f1245d39be4f3bb8eaaf469df6ed0c99ae290f38326dc21e4ab7a8580",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 13,
+      "suite": 1,
+      "key": "api-contracts",
+      "display": "lot-01 (50 API contracts)",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "b345d7672312c91da7e97604961c4006d5d4c236855356724d7db3c1d6464fb5",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 14,
+      "suite": 1,
+      "key": "api-supplement/02",
+      "display": "lot-02 (API supplement)",
+      "matrix": {
+        "lot": "02"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "b6504e57c9c8cd3edb5a10de47f59ff416294519e9397ca477af3ff5c259ebe9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 15,
+      "suite": 1,
+      "key": "api-supplement/03",
+      "display": "lot-03 (API supplement)",
+      "matrix": {
+        "lot": "03"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "b6504e57c9c8cd3edb5a10de47f59ff416294519e9397ca477af3ff5c259ebe9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 16,
+      "suite": 1,
+      "key": "api-supplement/04",
+      "display": "lot-04 (API supplement)",
+      "matrix": {
+        "lot": "04"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "b6504e57c9c8cd3edb5a10de47f59ff416294519e9397ca477af3ff5c259ebe9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 17,
+      "suite": 2,
+      "key": "native-connected",
+      "display": "native-connected",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "f864590d0aee2b2d326f24c8791cded5d9b5e0d16d7c3ff77cd3c9e7999bc06e",
+          "success"
+        ],
+        [
+          5,
+          "488080ec84b1033b1590593c0d90826e7e7dc138571598af804b531b7aabe919",
+          "success"
+        ],
+        [
+          6,
+          "35fc044e51187431650f6b8dd7dc34f0afd2926a2ad22e32b507c5dc1911d14e",
+          "success"
+        ],
+        [
+          7,
+          "39fa331b8d29b94088ee3352fab3797387d6db5fb737dd3bbdb590e6132a09ba",
+          "success"
+        ],
+        [
+          8,
+          "9689c1a633095103cf06e815da4d89eb32ed2bb9f32136dca5454c275404a946",
+          "success"
+        ],
+        [
+          9,
+          "26e6a0e0cd138e5f35f2a3ce6ab7ee220ba67a60cd13335f17ace42cf400d8cf",
+          "success"
+        ],
+        [
+          10,
+          "b383ddf8e675e548a5cdce7f62550c83b2e363d096ef49159e0ff3a4c75b30e9",
+          "success"
+        ],
+        [
+          11,
+          "6c320d565d4fba5232c84a75e271e7ef2d7bf6f1d2785c29f7cf3535baabf060",
+          "success"
+        ],
+        [
+          12,
+          "1f5a7c5d9b5482dd14581f4a273d638f5dddd0bd6c44ac4a36a83e5e2f410988",
+          "success"
+        ],
+        [
+          13,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 18,
+      "suite": 3,
+      "key": "nav3-native-connected",
+      "display": "nav3-native-connected",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "f864590d0aee2b2d326f24c8791cded5d9b5e0d16d7c3ff77cd3c9e7999bc06e",
+          "success"
+        ],
+        [
+          5,
+          "488080ec84b1033b1590593c0d90826e7e7dc138571598af804b531b7aabe919",
+          "success"
+        ],
+        [
+          6,
+          "633f950d72a08d83a9f1238414078c2d1f4de414b5adad33e32ba9ed0a7fc642",
+          "success"
+        ],
+        [
+          7,
+          "39fa331b8d29b94088ee3352fab3797387d6db5fb737dd3bbdb590e6132a09ba",
+          "success"
+        ],
+        [
+          8,
+          "afdf8950598c98980ce5679acac0276a1c9f6ba5c8320f0c21ce71b9f01d3243",
+          "success"
+        ],
+        [
+          9,
+          "26e6a0e0cd138e5f35f2a3ce6ab7ee220ba67a60cd13335f17ace42cf400d8cf",
+          "success"
+        ],
+        [
+          10,
+          "00f498026fd3efa849f0d238f664536937a274d8763aab037f8bdcfa84423e2b",
+          "success"
+        ],
+        [
+          11,
+          "6c320d565d4fba5232c84a75e271e7ef2d7bf6f1d2785c29f7cf3535baabf060",
+          "success"
+        ],
+        [
+          12,
+          "8ae9da72f42e42177ee0ee9aedc2bd35ab2d4b58a9e50e02e603c28a185ae659",
+          "success"
+        ],
+        [
+          13,
+          "c0d40937bebe39e736f5f73b2ae6cedf112e3053b4ae5c6f083c9ed76c0cccb9",
+          "success"
+        ],
+        [
+          14,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 19,
+      "suite": 4,
+      "key": "emulator",
+      "display": "emulator",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "488080ec84b1033b1590593c0d90826e7e7dc138571598af804b531b7aabe919",
+          "success"
+        ],
+        [
+          3,
+          "35fc044e51187431650f6b8dd7dc34f0afd2926a2ad22e32b507c5dc1911d14e",
+          "success"
+        ],
+        [
+          4,
+          "39fa331b8d29b94088ee3352fab3797387d6db5fb737dd3bbdb590e6132a09ba",
+          "success"
+        ],
+        [
+          5,
+          "9689c1a633095103cf06e815da4d89eb32ed2bb9f32136dca5454c275404a946",
+          "success"
+        ],
+        [
+          6,
+          "17ccf0f2ba9c8b03b4c9a9e93e5a1a2f0acd106561eea817c5bbac751913f406",
+          "success"
+        ],
+        [
+          7,
+          "6c320d565d4fba5232c84a75e271e7ef2d7bf6f1d2785c29f7cf3535baabf060",
+          "success"
+        ],
+        [
+          8,
+          "5f1867491d736597475b11b4f5c69bba6c33b0000c894a965bf6fe50692d2db6",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 20,
+      "suite": 5,
+      "key": "configured-android",
+      "display": "configured-android",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "af88f61b72590b566b97484d0c57d61de18ab286dabf2ffa4dfef378f3c5c6d1",
+          "success"
+        ],
+        [
+          4,
+          "488080ec84b1033b1590593c0d90826e7e7dc138571598af804b531b7aabe919",
+          "success"
+        ],
+        [
+          5,
+          "3f38c3ff7a1557bbe99510e4e622df6209b4f0b46161d1500193993b543f476e",
+          "success"
+        ],
+        [
+          6,
+          "39fa331b8d29b94088ee3352fab3797387d6db5fb737dd3bbdb590e6132a09ba",
+          "success"
+        ],
+        [
+          7,
+          "9689c1a633095103cf06e815da4d89eb32ed2bb9f32136dca5454c275404a946",
+          "success"
+        ],
+        [
+          8,
+          "9b9f19f56c0918b240e4d368cc9998611299bea654e8d1ea3ae8cd065515452d",
+          "success"
+        ],
+        [
+          9,
+          "c4e41370da43c332cb2924f20facffd8b0ee5c4d8d9426d2c81fcde1d39c7d8f",
+          "success"
+        ],
+        [
+          10,
+          "3b00f248967ac56fc176813fa1dfc2be2c03459099f0eb81f177a54cfdbd18c5",
+          "success"
+        ],
+        [
+          11,
+          "364cff061ea3378dc14ce19c6f3e27d09e05f9a3c9ed53e8218fb1c1c0d3dbb4",
+          "success"
+        ],
+        [
+          12,
+          "b0d539a7d8070fbdd7fc0ba2cba0db309451de4af847d4fab3dc9c6319153525",
+          "success"
+        ],
+        [
+          13,
+          "6a5bf198e3c12edf1963f391308d479880f51456bdafe33b16981fe30a6a0b1b",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 21,
+      "suite": 6,
+      "key": "local-real/journey",
+      "display": "real (journey)",
+      "matrix": {
+        "suite": "journey"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 22,
+      "suite": 6,
+      "key": "local-real/identity",
+      "display": "real (identity)",
+      "matrix": {
+        "suite": "identity"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 23,
+      "suite": 6,
+      "key": "local-real/catalogue",
+      "display": "real (catalogue)",
+      "matrix": {
+        "suite": "catalogue"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 24,
+      "suite": 6,
+      "key": "local-real/cash",
+      "display": "real (cash)",
+      "matrix": {
+        "suite": "cash"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 25,
+      "suite": 6,
+      "key": "local-real/read-models",
+      "display": "real (read-models)",
+      "matrix": {
+        "suite": "read-models"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 26,
+      "suite": 6,
+      "key": "local-real/resilience",
+      "display": "real (resilience)",
+      "matrix": {
+        "suite": "resilience"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 27,
+      "suite": 6,
+      "key": "local-real/manager",
+      "display": "real (manager)",
+      "matrix": {
+        "suite": "manager"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 28,
+      "suite": 6,
+      "key": "local-real/zipple",
+      "display": "real (zipple)",
+      "matrix": {
+        "suite": "zipple"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 29,
+      "suite": 6,
+      "key": "local-real/security",
+      "display": "real (security)",
+      "matrix": {
+        "suite": "security"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 30,
+      "suite": 6,
+      "key": "local-real/billing-recovery",
+      "display": "real (billing-recovery)",
+      "matrix": {
+        "suite": "billing-recovery"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 31,
+      "suite": 6,
+      "key": "local-real/push",
+      "display": "real (push)",
+      "matrix": {
+        "suite": "push"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 32,
+      "suite": 6,
+      "key": "local-real/device",
+      "display": "real (device)",
+      "matrix": {
+        "suite": "device"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 33,
+      "suite": 6,
+      "key": "local-real/finance-review",
+      "display": "real (finance-review)",
+      "matrix": {
+        "suite": "finance-review"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 34,
+      "suite": 6,
+      "key": "local-real/attendance-review",
+      "display": "real (attendance-review)",
+      "matrix": {
+        "suite": "attendance-review"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 35,
+      "suite": 6,
+      "key": "local-real/push-worker",
+      "display": "real (push-worker)",
+      "matrix": {
+        "suite": "push-worker"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 36,
+      "suite": 6,
+      "key": "local-real/zipple-mobile",
+      "display": "real (zipple-mobile)",
+      "matrix": {
+        "suite": "zipple-mobile"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 37,
+      "suite": 6,
+      "key": "local-real/central-review",
+      "display": "real (central-review)",
+      "matrix": {
+        "suite": "central-review"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 38,
+      "suite": 6,
+      "key": "local-real/transverse",
+      "display": "real (transverse)",
+      "matrix": {
+        "suite": "transverse"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 39,
+      "suite": 6,
+      "key": "local-real/signup",
+      "display": "real (signup)",
+      "matrix": {
+        "suite": "signup"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 40,
+      "suite": 6,
+      "key": "local-real/replay",
+      "display": "real (replay)",
+      "matrix": {
+        "suite": "replay"
+      },
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "5d06764ee14942a99ca25875bc7a71691f387236ada828eed0edac7b1e3e71f7",
+          "success"
+        ],
+        [
+          4,
+          "88d6b84008a59cd628149f78d7f592fcfdefaeef84e10eaea1eb8d2e6bbdccfb",
+          "success"
+        ],
+        [
+          5,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          6,
+          "8631bd4df5a99608209dc87ce135dfa89b29eb23a1e9d46e7d15424c3545738a",
+          "success"
+        ],
+        [
+          7,
+          "68e23b565546ccf55c45493903261c246a635b2bf07456ba11f1270cdd0c2815",
+          "success"
+        ],
+        [
+          8,
+          "210392cce32640a3a5d33b4ad216299d83d95aae9ea648ef35e3286ddc6439d9",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 41,
+      "suite": 7,
+      "key": "endpoint-guards",
+      "display": "Hosted Replay — endpoint and CORS guards",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": null,
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "6c83d3dc5800d62d9672bf652c374993548fe64cc6c499270fda0a2a042074b9",
+          "success"
+        ],
+        [
+          4,
+          "57b889627385e3c1339932d722a703d06afc23060826d1300bd6830c71988fd3",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    },
+    {
+      "n": 42,
+      "suite": 7,
+      "key": "replay",
+      "display": "Hosted Replay — real accounts / Chromium",
+      "matrix": {},
+      "runner": "ubuntu-24.04",
+      "needs": "endpoint-guards",
+      "expected_step_ordinal_sha256_conclusion": [
+        [
+          1,
+          "9b16dedf9b9d0b7350da7927df582803a1ecb5a0ef28f10f24b2a1e949b427a2",
+          "success"
+        ],
+        [
+          2,
+          "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193",
+          "success"
+        ],
+        [
+          3,
+          "cd53eff0c61968a76601bb6bc2878152058d1c7656d7ee7a16766370cf9cddca",
+          "success"
+        ],
+        [
+          4,
+          "ad2d9313c35105e17e9b0b11f6d3dff59ae4390fb097e6e0cf571ee628531e2b",
+          "success"
+        ],
+        [
+          5,
+          "ad2bb2c1c49fc5693c3956bf5c5bbc874f926fbd78b5081c483b25afcdc9f123",
+          "success"
+        ],
+        [
+          6,
+          "cd8c551da467d0b44414f808c5714e0520a6e75d7554e5c510f4de5bfbde1de8",
+          "success"
+        ],
+        [
+          7,
+          "d74dc78c921994f00ebca7d63208ee451ab81951b3820d977b2e8b1d1b093ad0",
+          "success"
+        ]
+      ],
+      "accepted_assertions": null,
+      "receipt": null
+    }
+  ],
+  "other_gates": [
+    "hosted-contract",
+    "signing-readiness"
+  ],
+  "not_executed_historical_test": {
+    "apps/android/grillad/src/androidTest/java/cm/naxa/grillad/NativeConnectedRecipeTest.kt": "97df2be2c27238de3809629467c7638560f9da3f"
+  },
+  "last_application_change": "25e12a0a0187132b30def4e8745beb0572f67b6a",
+  "application_tree": "ec69b5c8dbb5b7ed36d3f0e22a0e17ad9397b790",
+  "package": "cm.naxa.grillad",
+  "target": {
+    "version": "1.0.4",
+    "versionCode": 16
+  },
+  "formal_successes": 0,
+  "admission_enabled": false,
+  "signature_allowed": false,
+  "upload_allowed": false,
+  "receiver_key_pin": null,
+  "verified_private_origin": null,
+  "authorization": null,
+  "approved_policy_sha256": null,
+  "jobly": {
+    "id": 1516192650,
+    "owner_id": 287622093,
+    "private": true,
+    "approved_controller": null,
+    "approved_ref": null,
+    "approved_workflows": null
+  },
+  "extra_steps": [
+    {
+      "n": 43,
+      "suite": 8,
+      "job": "hosted-contract",
+      "step": 1,
+      "dep": "node",
+      "expected": "success",
+      "sha256": "08ae82f189d7892a3c8f5ad8a4983f753c79ff7896b46df10d9d2ba733e6a193"
+    },
+    {
+      "n": 43,
+      "suite": 8,
+      "job": "hosted-contract",
+      "step": 2,
+      "dep": "external",
+      "expected": "success",
+      "sha256": "81c9847af71b6eebe0b653221e7da85ca6a337fbd2e90ed4a8f835a71eff3d1c"
+    },
+    {
+      "n": 44,
+      "suite": 8,
+      "job": "signing-readiness",
+      "step": 1,
+      "dep": "jdk",
+      "expected": "success",
+      "sha256": "488080ec84b1033b1590593c0d90826e7e7dc138571598af804b531b7aabe919"
+    },
+    {
+      "n": 44,
+      "suite": 8,
+      "job": "signing-readiness",
+      "step": 2,
+      "dep": "key",
+      "expected": "success",
+      "sha256": "52615cf3cc2de60e8cd355ea48223f857979ccd86e063f7add8807bf4785622b"
+    }
+  ],
+  "proof_hosted": null,
+  "historical_signing_certificate_sha256": null,
+  "prior_signed_artifact": null,
+  "signing_preflight": null,
+  "signing_queue_approval": null,
+  "signed_apk": null,
+  "upgrade_verified": false,
+  "install_verified": false,
+  "module_tree": "3bd313561ef8fa21d9aa1c77a486522a3ef0d01a",
+  "prior_frozen_source": "8f49603c261a6c075f9a99e410f4d09b947e8bcb"
+}
