@@ -1,0 +1,66 @@
+{
+  "scope": "Synthétiques isolées sans données clients ni écran protégé",
+  "archives": [
+    {
+      "bytes": 302872,
+      "entries": 9,
+      "run": 52487137810,
+      "source": "e81ced8e14077b28807369175801431cc8f1eb6d",
+      "sha256": "6553930f8c7d77337a580e8d589c0bd1735a58a105fdc06516eed54d65c90e89",
+      "blob": "0e2e32f9eb5a7345fc92a6db05a86e23ab7b6b3b",
+      "path": "qualification/15/scenes/52487137810.zip",
+      "workflow_sha": "4bca53bd7e6af6e39cb5681946515a27835f4674",
+      "job": 162375867991,
+      "conclusion": "failure",
+      "sealed_artifact": 18130364577,
+      "sealed_api_digest": "sha256:26026ac2dad8858d2f114f826f591fff54ee5ddcdef7c83b41d62ec5d250a581",
+      "files": [
+        {
+          "file": "26/scene-arnightoffline.png",
+          "size": 48318,
+          "sha256": "f67c2528dc325b3d839bb4406d6b46e248a80c392c2a0ba8895e1f558854fa77"
+        },
+        {
+          "file": "26/scene-ennightoffline.png",
+          "size": 54704,
+          "sha256": "8a085f9633257519ea4c7fee6c7ab49aa738b554262574efc0551186a3811741"
+        },
+        {
+          "file": "26/scene-ffdayoffline.png",
+          "size": 45957,
+          "sha256": "463c815eeae595c54352e8e01b7c8209d66e761a77b60d5439e0fa39cb3ee0f9"
+        },
+        {
+          "file": "26/scene-frdayoffline.png",
+          "size": 59575,
+          "sha256": "85849b1c3d48e2280a30bad956f2bf81878eb7eefb1c15589c4a16a9736a4de1"
+        },
+        {
+          "file": "35/scene-arnightoffline.png",
+          "size": 32349,
+          "sha256": "6f583243b866832f061bcb75126e002ac061e5db0c11246a0649c325ff1701e1"
+        },
+        {
+          "file": "35/scene-ennightoffline.png",
+          "size": 39527,
+          "sha256": "e9b83d4a01ffebd876b292a7d519e339d03be690286c8490f2c3d63e0388c086"
+        },
+        {
+          "file": "35/scene-ffdayoffline.png",
+          "size": 28688,
+          "sha256": "3ab8a7dce39a66e632ea39598b336ed16c83d6ed00f039118e8cf9aedf445e39"
+        },
+        {
+          "file": "35/scene-frdayoffline.png",
+          "size": 42009,
+          "sha256": "028c054f67d643dd487216d7c6f085c86ac23d0423d55f2801af2abac37a87e6"
+        },
+        {
+          "file": "source.txt",
+          "size": 52,
+          "sha256": "548953aa2d0c2cb2d17029e8674defe488155a6f0aac2c079617d8535011d923"
+        }
+      ]
+    }
+  ]
+}
