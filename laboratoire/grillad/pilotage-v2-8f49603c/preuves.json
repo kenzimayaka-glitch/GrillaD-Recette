@@ -1,0 +1,53 @@
+{
+  "source": "8f49603c261a6c075f9a99e410f4d09b947e8bcb",
+  "base": "02bc7c9c17b7042a08ccd843c84963be1ec89e48",
+  "inputs": {
+    "apps/android/grillad/src/main/AndroidManifest.xml": "184a1359c4baf0bf102e2bb168017b87d7ba8293",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupCenter.kt": "889718016bdb316dc0657506255b816ea823458a",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPush.kt": "0f7fa70ae103a8227ab9847b1fa575aa389ae0a6",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSessionVault.kt": "4632c1ca68817e8f055725f498660b128bfd129f",
+    "supabase/functions/grillad-drive/index.ts": "8769aa377bfb9697e2c1972ce8ba6d79a4c9de7d",
+    "supabase/functions/grillad-drive/worker.mjs": "bafbfedd366bae295728e872032ea1ff42dc3a3b",
+    "supabase/functions/grillad-push/index.ts": "ffd7e8a6ab7bdc3dc6a8dabd44b38cbae7ce6a7a",
+    "supabase/functions/grillad-push/worker.mjs": "d79f58e760eb9287af3b23b0b4495edcb331605c",
+    "packages/core-android/src/main/java/cm/naxa/core/notifications/NotificationChannels.kt": "db3bf1d6592d3b91b28014a85a4319d844519f1f",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/ConnectedGrillad.kt": "2e56dc230024c6654b5d71497669d95743e1c011",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/MainActivity.kt": "774c354f6f0e9ee38890d8db0b3f986f4c3a36c5",
+    "apps/android/grillad/src/main/res/drawable/grillad_brand_icon.xml": "55ec0935d4acd2238b32bc5dc725792a1fae5ad7"
+  },
+  "same_as_base_checked": [
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladBackupCenter.kt",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladPush.kt",
+    "apps/android/grillad/src/main/java/cm/naxa/grillad/GrilladSessionVault.kt",
+    "supabase/functions/grillad-drive/index.ts",
+    "supabase/functions/grillad-drive/worker.mjs",
+    "supabase/functions/grillad-push/index.ts",
+    "supabase/functions/grillad-push/worker.mjs",
+    "packages/core-android/src/main/java/cm/naxa/core/notifications/NotificationChannels.kt"
+  ],
+  "contracts": {
+    "repo": "kenzimayaka-glitch/NAXA-Android-Recette",
+    "sha": "2ef63570e262854c6e7c2cf6b16086da6560c7fe",
+    "prefix": "laboratoire/my-naxa/notifications-backup/pilotage-v2"
+  },
+  "contract_docs": {
+    "BACKUP_V2.md": "2ad9e22f34f5186c7874c8975f7735bcfc8c6af5",
+    "NOTIFICATIONS_V2.md": "2525dacb8171969568155bf6789d09bafe9e749f",
+    "README.md": "5c9dd920fdd6fcb30a599f0a2ae61cd6874d009f"
+  },
+  "common": "2f576d907e3cc7e2fd673dffda6d68a59b211b25",
+  "sandbox": {
+    "node": "24.24.0",
+    "delivery": false,
+    "registration": false,
+    "google": false,
+    "notifications": 47,
+    "archive": 56,
+    "exit": 0,
+    "stdout": "inbox 47\npreview and closed drive 56 total 103\n"
+  },
+  "native_api26": null,
+  "native_api35": null,
+  "remote": null,
+  "activated": false
+}
