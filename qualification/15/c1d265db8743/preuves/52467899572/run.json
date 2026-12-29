@@ -1,0 +1,94 @@
+{
+  "source": "c1d265db8743b0d493dbf22e92caec74fded33bd",
+  "controller": "788fc6d1376d8147a0db8f1292c81a44f0140840",
+  "run": 52467899572,
+  "job": 162312256999,
+  "attempt": 1,
+  "conclusion": "failure",
+  "methods": [
+    "ownerRouteSurfacesInDarkService",
+    "serviceFromHomeToProfileAndProduct",
+    "sellerManualLookupOptOutAndSettlement",
+    "managerReportLargeType",
+    "posterRequiresEnrollmentNotCustomerQr",
+    "customerStaysWithBasketAndResetRemovesCard",
+    "cutAndCookingFilterRealProductsAtLargeScale",
+    "changedRecipeCannotUsePriorConfirmation"
+  ],
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Préparer le canal éphémère du runner",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "success"
+    ],
+    [
+      "Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Contrôler les empreintes de chaque entrée privée avant compilation",
+      "success"
+    ],
+    [
+      "Contrôler les nouveaux refus hors signature",
+      "success"
+    ],
+    [
+      "Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Assembler uniquement le banc temporaire",
+      "success"
+    ],
+    [
+      "Rendu Android API 26",
+      "failure"
+    ],
+    [
+      "Rendu Android API 35",
+      "failure"
+    ],
+    [
+      "Chiffrer uniquement les captures de l'émulateur",
+      "success"
+    ],
+    [
+      "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "success"
+    ],
+    [
+      "Post Run gradle/actions/setup-gradle@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-java@v4",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@v4",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "visual": {
+    "id": 18123516024,
+    "digest": "sha256:1c47e61b8842f1a1745269489a27550306e453d1086f84f7f44cab47a9e46833",
+    "size": 19233866
+  },
+  "scope": "isolated simulated operations, not admission"
+}
