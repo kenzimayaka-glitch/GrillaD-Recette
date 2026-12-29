@@ -1,0 +1,105 @@
+{
+  "source": "25e12a0a0187132b30def4e8745beb0572f67b6a",
+  "versionCode": 16,
+  "distribution": false,
+  "observation": "2026-12-29T14:50Z",
+  "files": {
+    "supabase/drafts/grillad_profile_v1.sql": "f146da40c87b65dade512407c04c4caaaf5123f7",
+    "supabase/drafts/grillad_identity_v2_runtime.sql": "5c41657f80e90265c4ab5787ece6829b13f04d2c",
+    "supabase/drafts/grillad_retention_v1.sql": "fc6a551bc223eb2c2d6a0a8245505ac1ac0445b2",
+    "supabase/drafts/grillad_sale_composition_v1.sql": "dedc514104a71ba79448a8a0c1ce7e3106181554",
+    "supabase/functions/grillad/handler.mjs": "832307675bf81636cff4692d085e08c1515e6344",
+    "supabase/functions/grillad/index.ts": "8e3bfcad32f801e7c0be4f8688b2764924668b51",
+    "supabase/functions/grillad/retention.mjs": "fbf2fa3dbd89a30d2b5bc739476debe297a67cae",
+    "supabase/functions/grillad/identity-v2-candidate/runtime.mjs": "70c7cf2b41e7c03693296cd8041b0a4032f03be6"
+  },
+  "edge": [
+    {
+      "slug": "grillad-push",
+      "version": 21,
+      "status": "ACTIVE"
+    },
+    {
+      "slug": "grillad-drive",
+      "version": 5,
+      "status": "ACTIVE"
+    },
+    {
+      "slug": "grillad",
+      "version": 34,
+      "status": "ACTIVE"
+    },
+    {
+      "slug": "grillad-replay",
+      "version": 9,
+      "status": "ACTIVE"
+    },
+    {
+      "slug": "grillad-daily",
+      "version": 4,
+      "status": "ACTIVE"
+    }
+  ],
+  "signatures": [
+    {
+      "sig": "public.grillad_activation_v2_ready()",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_activation_v2_issue(uuid,uuid,uuid,text)",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_activation_v2_exchange(text,text,text)",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_activation_v2_reserve(text,text)",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_activation_v2_finish(uuid)",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_activation_v2_review(uuid)",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_employee_delegation_authority(uuid,uuid)",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_retention(uuid,uuid,text,jsonb)",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_retention_card(text,jsonb,text)",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_retention_sale(uuid,uuid,uuid,text,jsonb)",
+      "installed": false
+    },
+    {
+      "sig": "grillad_private.check_sale_composition()",
+      "installed": false
+    },
+    {
+      "sig": "public.grillad_market_request(text,uuid,text,uuid,jsonb)",
+      "installed": true
+    },
+    {
+      "sig": "public.grillad_snapshot(uuid,uuid,date,date)",
+      "installed": true
+    },
+    {
+      "sig": "public.grillad_attendance_capture(uuid,uuid,uuid,text,timestamptz,double precision,double precision,double precision,text)",
+      "installed": true
+    }
+  ],
+  "admission": {
+    "qualified": 0,
+    "required": 7
+  }
+}
