@@ -1,0 +1,47 @@
+name: GrillaD 23 · import privé de la révision attestée
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: grillad23-private-origin-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'kenzimayaka-glitch/GrillaD-Recette' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Vérifier origine, historique et destination privée avant une seule écriture
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: 'https://github.com/audreymendomo23-netizen/FAMILLE-NAXA.git'
+          EXPECTED_SHA: 'b1c89a1e5991cd3d37e283c4a0c4499897e46827'
+          EXPECTED_TREE: '0495a84041237761668a89a8e8557859122225a0'
+          EXPECTED_COUNT: '1827'
+        run: |
+          set -euo pipefail
+          umask 077
+          export GIT_TERMINAL_PROMPT=0
+          gh api repos/kenzimayaka-glitch/GrillaD-Recette --jq '.private == true and .full_name == "kenzimayaka-glitch/GrillaD-Recette"' | grep -qx true
+          mkdir "$RUNNER_TEMP/grillad-origin"
+          cd "$RUNNER_TEMP/grillad-origin"
+          git init -q
+          git -c protocol.version=2 fetch --no-tags "$SOURCE" "$EXPECTED_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse FETCH_HEAD^{tree})" = "$EXPECTED_TREE"
+          test "$(git rev-list --count FETCH_HEAD)" = "$EXPECTED_COUNT"
+          git fsck --full --no-reflogs >/dev/null
+          printf 'SOURCE_VERIFIED %s %s %s\n' "$EXPECTED_SHA" "$EXPECTED_TREE" "$EXPECTED_COUNT"
+          gh api repos/kenzimayaka-glitch/GrillaD-Recette --jq '.private == true and .full_name == "kenzimayaka-glitch/GrillaD-Recette"' | grep -qx true
+          target='refs/heads/work/grillad-foundation-20261127'
+          endpoint='https://github.com/kenzimayaka-glitch/GrillaD-Recette.git'
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push "$endpoint" "$EXPECTED_SHA:$target"
+          actual="$(git -c "http.extraheader=AUTHORIZATION: basic $auth" ls-remote "$endpoint" "$target" | cut -f1)"
+          test "$actual" = "$EXPECTED_SHA"
+          gh api repos/kenzimayaka-glitch/GrillaD-Recette --jq '.private == true' | grep -qx true
+          printf 'PRIVATE_ORIGIN_REFERENCE_VERIFIED %s\n' "$EXPECTED_SHA"
+          unset GH_TOKEN auth
